@@ -1,3 +1,4 @@
+"""Tests of link_control.py: exact weights and increments, bookkeeping, and the stored summary and tables."""
 import math
 import unittest
 

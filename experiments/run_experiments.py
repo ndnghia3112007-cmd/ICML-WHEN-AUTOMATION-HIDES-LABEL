@@ -1,5 +1,5 @@
-"""All experiments of the paper (simulations + public real data with local models).
-Outputs are consumed alongside run_adaptive.py and run_monitoring.py by the complete reproduction entry point.
+"""The first experiments (simulations + public real data with local models).
+Outputs are consumed alongside run_adaptive.py by the complete reproduction entry point.
 
 Three hyper-parameter protocols (identical multiplier grids for every method):
   P1 "defaults"  : theory-derived defaults -- gamma* of thm:upper and n* of
@@ -23,7 +23,7 @@ os.makedirs(OUT, exist_ok=True)
 S_EVAL, S_PILOT = 200, 40
 DELTA = 0.05
 K_DEF, T0, KAPPA_HAT = 200, 100_000, 0.2
-MULTS = [1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4]      # round 2: extended above 1 (S7)
+MULTS = [1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4]      # extended above 1
 T_MIN = 10_000                                               # stated lower bound on the horizon (capped batch)
 REAL = [("banking77", "tfidf"), ("banking77", "bge"), ("clinc150", "tfidf"), ("clinc150", "bge"), ("civil", "tfidf")]
 

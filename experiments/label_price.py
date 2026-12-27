@@ -6,7 +6,7 @@
     python3 experiments/label_price.py check                          # recomputes them from raw/ and compares
 
 The questions, the design, the predictions and the sentence for each outcome are in README.md of
-results/label-price-20261222, committed before any evaluation run (Markdown notes are not part of the archive).
+results/label-price-20261222, committed before any evaluation run (not in this folder, see EXPERIMENTS.md).
 
 One pass over a stream of 3 x 10^6 items gives every method on that stream, so all comparisons are paired.
 
@@ -641,7 +641,7 @@ def table_split(an):
 def parts(an, j, c, T, p):
     """The cost of the batch in points of 100 Reg_T/T: label fee, coverage lost to certification, coverage lost to the
     grid (best safe point of the interval minus best safe point of the grid, the same for full feedback), and the paired
-    difference to full feedback. Added after the design was committed, before any number was read (KET_QUA.md)."""
+    difference to full feedback. Added after the design was committed, before any number was read."""
     x, grid = cell(an, j, c, T, p), 100 * an["pool"][str(j)]["grid_loss"]
     lost = x["cov"] * x["ref_cost"]
     return dict(n=x["n"], fee=x["fee"] * x["ref_cost"], cert=lost - grid, grid=grid, ref=x["ref_cost"], ref_cert=x["ref_cost"] - grid,

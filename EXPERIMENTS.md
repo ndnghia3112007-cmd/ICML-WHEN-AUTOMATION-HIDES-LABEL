@@ -3,8 +3,11 @@
 Run every command from the top folder. `JEV_PROCS` sets the number of worker processes.
 
 **How the studies were planned.** Each study had a written design (the code calls it the contract) with its question, cells, methods, seeds and
-predictions. It was committed in our development repository before the run, but it was not registered publicly. The designs are written in Vietnamese and
-are not in this folder. Appendix C of the paper states their content. Failed predictions are listed below and in the paper.
+predictions. It was committed in our development repository before the run, but it was not registered publicly. The designs are not in
+this folder. Appendix C of the paper states their content. Failed predictions are listed below and in the paper.
+
+**Names in the code.** "Section" in `run_e2.py` and `run_e3.py` means a section of the design, not of the paper. `tab:real` and `tab:price` are two tables that
+the paper no longer prints: `results/tables/main_real_compact.tex` and `results/tables/post_matched_6.tex`.
 
 ## Studies
 
@@ -69,6 +72,8 @@ These numbers were not planned. The paper marks them as exploratory or says that
 - After the official run, the design file of E2 was edited in its lists of commands and files and its change log. Its question, cells, methods, seeds, analysis plan, criterion and
   predictions did not change.
 - The run of `adaptive_policy.py` stopped once, when the computer went to sleep, after 24 of 110 parts. The other 86 were run later with the same code and seeds.
+- The run of `plan_knots.py` stopped once, before any result was read, because the solver ended without an answer on one linear program. The script now solves such a program again
+  with other settings (lines `solver status` in `log.txt`), and the other 34 of 48 parts were run with it. The log covers these 34 parts.
 - `manifest.json` in the folders of E1, E2 and E3 also lists the design files and notes that are not here.
 - We also ran a study of distribution shift. The paper makes no claim about it, so its records are not here. Some code paths for it remain in `engine.py`,
   `populations.py` and `run_experiments.py`.

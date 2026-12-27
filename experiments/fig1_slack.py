@@ -1,6 +1,6 @@
 """Curves of Figure 1 (figures/fig1-slack.tex), computed from the TicketRouter simulator.
 
-    python3 experiments/fig1_slack.py            # from paper/
+    python3 experiments/fig1_slack.py            # from the top folder
 
 The drawing is written by hand. This script rewrites only the block between the two marker
 lines: the cumulative number of misroutes per 1,000 tickets, in rank order, for the router and

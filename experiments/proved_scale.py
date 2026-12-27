@@ -7,8 +7,7 @@
 Every other run of the rule in the paper uses the smaller scale gamma_H. Here K = 2000 >= sqrt(N), J = 20 >= log2(N)/2 and
 gamma = (3.5 sqrt(eps l) / (c guess))^(2/3) with l = log(4 K N^3 J / delta) and the cap N = 4e6, as the theorem asks, with a guess
 equal to the slope of the pool, a tenth of it and ten times it. The rule with gamma_H and the right guess, the batches and full
-feedback see the same items. The design and the predictions are in README.md of results/proved-scale-20261224 (Markdown notes are
-not part of the archive).
+feedback see the same items. The design and the predictions are in README.md of results/proved-scale-20261224 (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import json

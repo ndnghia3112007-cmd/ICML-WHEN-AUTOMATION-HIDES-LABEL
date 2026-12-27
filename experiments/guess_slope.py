@@ -6,7 +6,7 @@
     python3 experiments/guess_slope.py check              # recomputes them from raw/ and compares
 
 The design, the predictions and the sentence for each outcome are in README.md of results/guess-slope-20261223, committed
-before any evaluation run (Markdown notes are not part of the archive).
+before any evaluation run (not in this folder, see EXPERIMENTS.md).
 
 The rule is the row ac1 of adaptive_policy.py: one run of AC with K = 2000 thresholds, union bound, scale gamma_H, weight one
 while every item is deferred and weight q afterwards. The guess is m times the slope of the pool, m = .1, .2, 1, 5, 10. The
@@ -266,7 +266,7 @@ def spans(s, m, base, T):
 def tables(s, folder):
     row = lambda name, m, base: " & ".join([name] + [f"{min(v):.1f} to {max(v):.1f}" for v in (spans(s, m, base, T) for T in T_GRID)]) + r"\\"
     AP.R2_write(os.path.join(folder, "gs_main.tex"), [row(LABEL[m], f"{m:g}", "batch") for m in FACTORS])
-    with open(os.path.join(LP.RES, "tables", "lh_main.tex"), encoding="utf-8") as f:       # Table 1: best batch over full feedback,
+    with open(os.path.join(LP.RES, "tables", "lh_main.tex"), encoding="utf-8") as f:       # Table 2: best batch over full feedback,
         price = [x for x in f.read().split("\n") if x.count("&") == 4][:3]                 # then one run over the best batch
     clear = lambda T: sum(z[str(T)]["1"]["per_batch"]["ci"][0] > 1 for z in s["cells"].values())
     own = [(min(v), max(v), clear(T)) for T in T_GRID for v in [spans(s, "1", "batch", T)]]

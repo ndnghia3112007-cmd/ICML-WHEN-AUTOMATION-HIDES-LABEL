@@ -3,8 +3,7 @@
     python3 experiments/price_pairs.py summary     # summary.json, tables/cells_*.tex and figures/fig4-price.tex
     python3 experiments/price_pairs.py check       # recomputes them and compares
 
-Nothing is simulated here, and the question was asked after the runs (README.md of results/price-pairs-20261227; Markdown notes are not
-part of the archive). Full feedback, as run in label_price.py, defers every item until its first certificate, so its first labels cost one
+Nothing is simulated here, and the question was asked after the runs (README.md of results/price-pairs-20261227, not in this folder). Full feedback, as run in label_price.py, defers every item until its first certificate, so its first labels cost one
 round of the best safe coverage each. The best batch buys its labels at price c. Here a batch of n labels comes from n rounds of full
 deferral instead: its cost is n C* + (T - n) max(C* - F(tau), 0), which does not depend on c. The test and the size are chosen on the first
 half of the streams and every number comes from the other half, with the same bootstrap of whole streams as in label_price.py.

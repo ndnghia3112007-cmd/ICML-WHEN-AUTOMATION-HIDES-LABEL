@@ -12,7 +12,7 @@ Cells, pilot, audit rule and batch sizes are those of matched_pilot.py. New here
     ..@8, ..@2         a fixed sequence that starts at K/8 or K/2 instead of K/4
     ties               TicketRouter at 3% with ten other random orders of the items that have the same raw score
 At c = 1 a batch can also come from the first rounds, by deferring every item; its cost follows from the same records.
-The design and the predictions are in README.md of results/bet-start-20261225 (Markdown notes are not part of the archive).
+The design and the predictions are in README.md of results/bet-start-20261225 (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import json

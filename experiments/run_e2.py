@@ -15,7 +15,7 @@ Random numbers (section 6). Stream s of cell j uses two independent generators:
 An item draw is integers(0, N, size) followed, for pools with exact risks r, by
 random(size) < r (Bernoulli label), the order buy() uses.
 
-Usage (from paper/; workers from JEV_PROCS, default 6):
+Usage (from the top folder; workers from JEV_PROCS, default 6):
     python3 experiments/run_e2.py design
     python3 experiments/run_e2.py run --cells 101-104 --out results/e2-batchrule-20261210/pilot
     python3 experiments/run_e2.py pilot-summary --out results/e2-batchrule-20261210/pilot

@@ -1,6 +1,6 @@
 """E1 log-log slopes of the theorem rates, read from the archived results; nothing is rerun.
 
-    python3 experiments/e1_slopes.py        # from paper/
+    python3 experiments/e1_slopes.py        # from the top folder
 
 Writes results/e1-slopes-20261210/ (summary.json, report.md, environment.txt, manifest.json last)
 and the table body results/tables/e1_slopes_table.tex. render_macros.py reads the macros from summary.json.

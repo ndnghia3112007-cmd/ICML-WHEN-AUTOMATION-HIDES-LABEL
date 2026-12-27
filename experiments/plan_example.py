@@ -1,6 +1,6 @@
 """One planned test of plan_policy.py, worked out for the example in appendix B and its figure (figures/fig-plan.tex).
 
-    python3 experiments/plan_example.py            # from paper/: results/plan-example-20261224/summary.json and the figure
+    python3 experiments/plan_example.py            # from the top folder: results/plan-example-20261224/summary.json and the figure
     python3 experiments/plan_example.py check
 
 The set holds the risks within one point of a line, linear between the multiples of .1, with eps = .2 (family A of link_control.py). The

@@ -1,4 +1,4 @@
-"""Run the E2 or E3 evaluation cells again and compare every record with the stored one. From paper/:
+"""Run the E2 or E3 evaluation cells again and compare every record with the stored one. From the top folder:
 
     python3 experiments/rerun_studies.py e2 --out DIR
     python3 experiments/rerun_studies.py e3 --out DIR [--batch-only]

@@ -7,8 +7,7 @@
 Five rules pay for the same pilot of 1000 labels, which gives the slope: alg:ac with union or a fixed sequence (audit_U, audit_F),
 a batch of n_H labels (prop:gammaH, uses T) with the same e-process and union or a fixed sequence (batch_U, batch_F), and the same
 batch rule with a binomial fixed sequence (batch_B). The audit rule and the pilot are those of runnable_rules.py, the batches those
-of label_price.py. The design and the predictions are in README.md of results/matched-pilot-20261224 (Markdown notes are not part of
-the archive).
+of label_price.py. The design and the predictions are in README.md of results/matched-pilot-20261224 (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import json

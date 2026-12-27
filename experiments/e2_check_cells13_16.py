@@ -11,7 +11,7 @@ Match: every difference within 3 standard errors, the standard error of the obse
 smoothed share (x + 1) / (S + 2) so that a share of 0 or 1 does not give a zero error, plus the Monte
 Carlo error where there is one.
 
-    python3 experiments/e2_check_cells13_16.py     # from paper/; writes explore/cells13_16_check.json
+    python3 experiments/e2_check_cells13_16.py     # from the top folder; writes explore/cells13_16_check.json
 """
 import json
 import os

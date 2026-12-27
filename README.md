@@ -30,7 +30,7 @@ the best threshold that keeps the error rate of the automated cases below a budg
 | `experiments/` | Code. `engine.py` and `populations.py` hold the policies and the populations, and each study has its own script |
 | `data/` | Six numerical files with the scores and losses of the real pools. No text and no model weights |
 | `results/` | Records of every stream, one folder per study, with a `summary.json` |
-| `results/tables/`, `results/macros.tex`, `results/macros_studies.tex` | Table rows and numbers that the paper reads. Scripts write them, nobody types them |
+| `results/tables/`, `results/macros.tex`, `results/macros_studies.tex` | Table rows and numbers that the paper reads. Scripts write them, nobody types them. They also hold numbers of earlier runs that the paper no longer prints |
 | `EXPERIMENTS.md` | Every study: its script, its records, how to run it again, and which predictions failed |
 
 ## Build the PDF
@@ -47,7 +47,7 @@ pip install -r requirements.txt                               # numpy 2.4.6, sci
 
 python experiments/verify_inputs.py                           # the six data files, seconds
 python experiments/validate_results.py                        # every stored record, 10 s
-python -m unittest discover -s experiments -p "test_*.py"     # unit tests, about 4 minutes
+python -m unittest discover -s experiments -p "test_*.py"     # unit tests, about 3 minutes
 python experiments/main_table.py check                        # Table 2 against the stored summaries
 ```
 
@@ -59,6 +59,7 @@ We used Python 3.14.4 on Linux x86-64. Times are from a laptop with 28 logical C
 | In the paper | Script | Records in `results/` |
 |---|---|---|
 | Figure 1 | `fig1_slack.py` | none, computed from the simulator |
+| Figure 2 | drawn in `sections/04-lower-bound.tex`, no data | none |
 | Figure 3 | `fig3_link.py` | `link-control-20261223`, `plan-policy-20261224` |
 | Figure 4 | `price_pairs.py` | `price-pairs-20261227`, from the records of `label-price-20261222` and `hard-pools-20261223` |
 | Figure 5 (B.10) | `plan_example.py` | `plan-example-20261224` |

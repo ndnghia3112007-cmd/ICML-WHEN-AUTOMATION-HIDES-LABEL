@@ -6,7 +6,7 @@
     python3 experiments/runnable_rules.py check              # recomputes them from raw/ and compares
 
 The design, the predictions and the sentence for each outcome are in README.md of results/runnable-rules-20261223, committed
-before any evaluation run (Markdown notes are not part of the archive).
+before any evaluation run (not in this folder, see EXPERIMENTS.md).
 
 No rule here reads a number of the pool. A slope comes from purchased labels, by kappa_hat of run_e2.py, and is paid for.
     run_U, run_F      alg:ac with union or a fixed sequence, scale gamma_H at the slope of a pilot of 1000 labels, then discarded

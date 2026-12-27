@@ -6,7 +6,7 @@
 
 Columns: the six of tab:real (five real pools at eps = 3%, TicketRouter at 5%), c = 0.3, P1 defaults, 200 streams,
 T = 10^5 and 10^6, new seeds. Design and reading rules: README.md of results/matched-reference-20261222, committed
-before the run (Markdown notes are not part of the archive).
+before the run (not in this folder, see EXPERIMENTS.md).
 
 Reference. Every loss is observed at no charge, and the threshold is recomputed every 100 rounds with the dyadic
 e-process of engine.EProc: the union rule (threshold K/delta, method "full" of engine.run) and the fixed-sequence rule

@@ -3,7 +3,7 @@
 Only the value of each \\newcommand{\\Name}{...} line changes; comments and macros without a
 result stay as they are (\\notrendered prints a red "??"). Result numbers are never typed by hand.
 
-    python3 experiments/render_macros.py            # from paper/
+    python3 experiments/render_macros.py            # from the top folder
 
 Sources:
     E2 (\\Ep...): results/e2-batchrule-20261210/summary.json, written by run_e2.py summary from the

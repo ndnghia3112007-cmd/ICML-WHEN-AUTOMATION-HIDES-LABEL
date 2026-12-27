@@ -7,7 +7,7 @@
 The populations are those of link_control.py: a line plus a bump on the easiest 30 percent, so their risk bends at .3. The sets of
 plan_policy.py are linear between the multiples of .1, which include .3. Here they are linear between the multiples of .08 or of .125,
 which do not, so with a bump every set misses the population by a little. The design and the predictions are in README.md of
-results/plan-knots-20261227 (Markdown notes are not part of the archive).
+results/plan-knots-20261227 (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import hashlib

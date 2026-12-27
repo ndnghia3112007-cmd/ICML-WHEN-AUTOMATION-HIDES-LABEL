@@ -1,6 +1,6 @@
 """Which batch without a pilot is close to the cheapest one? A count from the stored E2 records, made after the results.
 
-    python3 experiments/pilot_free.py             # from paper/: results/pilot-free-20261222/summary.json
+    python3 experiments/pilot_free.py             # from the top folder: results/pilot-free-20261222/summary.json
     python3 experiments/pilot_free.py check       # recomputes and compares with the stored file
 
 The three controls of E2 that need no pilot are the capped batch, the n* batch and n_H with the fixed guess 0.2. A

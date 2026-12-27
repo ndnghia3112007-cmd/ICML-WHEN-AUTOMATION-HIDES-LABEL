@@ -15,7 +15,7 @@ Random numbers (section 4). Stream s of cell j draws CERT_MAX certification item
 default_rng([SEED, j, s, 1]); a batch of size n uses the first n, and the pooled doubling sample
 of epoch j is the first n_j. AC+ uses engine.run2(..., seed=[SEED, j, 2]) at every horizon.
 
-Usage (from paper/; workers from JEV_PROCS, default 6):
+Usage (from the top folder; workers from JEV_PROCS, default 6):
     python3 experiments/run_e3.py design
     python3 experiments/run_e3.py run --cells 101-102 --out results/e3-horizon-20261212/pilot
     python3 experiments/run_e3.py engine-check --out results/e3-horizon-20261212/pilot
@@ -330,7 +330,7 @@ def frozen_state_error(fz, out):
     import subprocess
     readme = os.path.join(out, "README.md")
     if not os.path.exists(readme) or R2.sha256_file(readme) != fz.get("readme_sha256"):
-        return "README.md differs from freeze.json: the contract is fixed at e3-freeze; notes go to KET_QUA.md"
+        return "README.md differs from freeze.json: the contract is fixed at e3-freeze; notes go to another file"
     g = R2.git_state()
     if g is None:
         return "not a git checkout: run from a clean worktree of the e3-freeze tag (contract section 9)"
@@ -677,7 +677,7 @@ def cmd_freeze(a):
 def cmd_summary(a):
     fz = R2.read_json(os.path.join(a.out, "freeze.json"))
     if R2.sha256_file(os.path.join(a.out, "README.md")) != fz.get("readme_sha256"):
-        raise SystemExit("README.md changed after e3-freeze: the contract is fixed; notes go to KET_QUA.md")
+        raise SystemExit("README.md changed after e3-freeze: the contract is fixed; notes go to another file")
     data, batch = load_raw(a.out, EVAL)
     if any(b["config"] != fz["config"] for b in batch.values()):
         raise SystemExit("raw records were not written with the frozen configuration")

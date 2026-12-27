@@ -1,5 +1,5 @@
 """Diagnostics: matched fixed-n tests and exact finite-pool oracles.
-Run: python experiments/matched_tests.py (from paper/).
+Run: python experiments/matched_tests.py (from the top folder).
 No tuning: budgets 5k/20k, K=200, J=20, k0=50, delta=.05, T=1e5,
 c=.3, 200 shared iid calibration samples per cell. Evaluates CURRENT wealth
 at fixed n, not an optional-stopping or permanent-crossing batch certificate.

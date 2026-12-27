@@ -5,7 +5,7 @@
 
 The populations are those of link_control.py: a line plus a bump of height s on the easiest 30 percent. The closest line is .35 s away, so a
 set with a smaller xi does not contain the population and the policy loses its guarantee. The design and the predictions are in README.md of
-results/plan-small-20261224 (Markdown notes are not part of the archive).
+results/plan-small-20261224 (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import hashlib

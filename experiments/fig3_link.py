@@ -1,6 +1,6 @@
 """Curves of Figure 3 (figures/fig3-link.tex) from the stored summaries of link_control.py and plan_policy.py.
 
-    python3 experiments/fig3_link.py            # from paper/
+    python3 experiments/fig3_link.py            # from the top folder
 
 The drawing is written by hand. This script rewrites only the block between the two marker lines. Left: cost in points at c = 1 and
 T = 10^8, averaged over the three families, when the risk is a line, against the error of the link that the policy allows for (0, .1, .3, 1

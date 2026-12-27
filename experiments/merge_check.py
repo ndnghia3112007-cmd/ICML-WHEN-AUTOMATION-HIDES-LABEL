@@ -5,7 +5,7 @@ doubling, AC+, noise) through the SAME driver code paths that wrote them
 (run_experiments.one / one2, run_adaptive.one) and compares cost, short, audits and
 unsafe_any per stream to the stored rows (tolerance 1e-6).  Prints PASS / FAIL per item.
 
-Usage (from paper/):   JEV_PROCS=6 python3 experiments/merge_check.py
+Usage (from the top folder):   JEV_PROCS=6 python3 experiments/merge_check.py
 """
 import json, os, sys, time
 import numpy as np

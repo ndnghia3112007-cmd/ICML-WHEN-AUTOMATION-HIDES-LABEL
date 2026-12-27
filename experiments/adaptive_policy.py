@@ -6,7 +6,7 @@
     python3 experiments/adaptive_policy.py check                      # recomputes them from raw/ and compares
 
 The design, the predictions and the sentence for each outcome are in README.md of results/adaptive-policy-20261223,
-committed before any evaluation run (Markdown notes are not part of the archive).
+committed before any evaluation run (not in this folder, see EXPERIMENTS.md).
 
 Part (a). Every audit policy runs on the streams of label_price.simulate, called with the seed below, which gives full
 feedback and the batches on the same items. The policies:

@@ -3,7 +3,7 @@
 Nothing here feeds the primary criterion or the wording of the claim. The macros that e2_report.py takes
 from it are listed as exploratory in paper_macros.json.
 
-    python3 experiments/e2_explore_cells13_16.py      # from paper/; writes results/e2-batchrule-20261210/explore/cells13_16.json
+    python3 experiments/e2_explore_cells13_16.py      # from the top folder; writes results/e2-batchrule-20261210/explore/cells13_16.json
 
 1. Cost against a fixed batch size n on cells 13-16, both families, on the certify streams of the
    official run (same generators, run_e2.draw), no pilot. n in {n_H(true kappa), 2 n_H, 4 n_H, 5000, n*, 50000}.

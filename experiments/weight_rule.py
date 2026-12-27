@@ -13,7 +13,7 @@ so pi_s = 1 and w_s = 1 is allowed. Four rules see the same items, losses and au
 "min" and "plusmin" agree until the first certificate. After it they differ only in full weight at tau_s > 0, the one
 place that needs the safety theorem of AC+. Cells, settings, accounting and costs are those of full_weight.py; the main loop is
 engine.run2, and only the weights handed to its e-process change. Design, decision rule and expectations: README.md of
-results/weight-rule-20261222, committed before the run (Markdown notes are not part of the archive).
+results/weight-rule-20261222, committed before the run (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import json

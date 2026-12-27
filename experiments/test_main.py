@@ -977,7 +977,7 @@ class RunnableRulesTests(unittest.TestCase):
             while i<=40 and binom.cdf(y[s][c[s]<=i].sum(),(c[s]<=i).sum(),.05)<=.025:i+=1
             self.assertEqual(got,i-1 if i>10 else 0)
 class MainTable(unittest.TestCase):
-    """main_table.py: Table 1 holds what the stored summaries say, and its cells are the cells of both sources."""
+    """main_table.py: Table 2 holds what the stored summaries say, and its cells are the cells of both sources."""
     def test_rows(self):
         import main_table as MT
         self.assertEqual(len(MT.CELLS),17)
@@ -987,7 +987,7 @@ class MainTable(unittest.TestCase):
 class AverageSafety(unittest.TestCase):
     """Constants and inequalities of thm:average (Appendix B.11), on random parameters."""
     def test_accept_with_tolerance(self):
-        # Phi(a)<=alpha gives C(a)<=tau*+alpha/kappa-m(a) for rules with mass x, y, z on the three blocks of the pair
+        # Phi(a)<=alpha gives C(a)<=tau*+alpha/kappa-e(a) for rules with mass x, y, z on the three blocks of the pair
         r=np.random.default_rng(24);n=200000;eps=r.uniform(.01,.5,n);kap=r.uniform(eps/2,1-eps);D=r.uniform(0,eps/4);al=r.uniform(0,D/2)
         x,y=r.uniform(0,.25,(2,n))
         for sign in (1,-1):

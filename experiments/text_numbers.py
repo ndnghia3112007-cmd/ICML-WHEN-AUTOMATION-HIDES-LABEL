@@ -1,6 +1,6 @@
 """Numbers in the text that come from formulas or from stored results, not from a run of their own.
 
-    python3 experiments/text_numbers.py           # from paper/: writes results/text-20261222/summary.json
+    python3 experiments/text_numbers.py           # from the top folder: writes results/text-20261222/summary.json
     python3 experiments/text_numbers.py check     # recomputes and compares with the stored file
 
 render_macros.py copies the macros into results/macros_studies.tex. No simulation is run.

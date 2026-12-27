@@ -14,7 +14,7 @@ Two settings, each with the union and the fixed-sequence rule, all P1 defaults:
     plus   AC+'s schedule gamma_H and hedged bets, so "avg" is AC+ itself
     base   AC's schedule gamma* and dyadic bets, so "ipw" is AC itself
 Cells: the 16 cells of E2 without the four that E3 uses. Design, expectations and reading rules: README.md of
-results/full-weight-20261222, committed before the run (Markdown notes are not part of the archive).
+results/full-weight-20261222, committed before the run (not in this folder, see EXPERIMENTS.md).
 """
 import argparse
 import json

@@ -1,6 +1,6 @@
 """Exploratory analyses of the stored E2 and E3 records, done after both official runs. No simulation.
 
-    python3 experiments/posthoc_e2e3.py           # from paper/: results/posthoc-20261222/summary.json and tables/post_*.tex
+    python3 experiments/posthoc_e2e3.py           # from the top folder: results/posthoc-20261222/summary.json and tables/post_*.tex
     python3 experiments/posthoc_e2e3.py check     # recomputes and compares with the stored files
 
 (a) E2: paired 95% intervals of the cost of the rule minus the cheapest control, next to the tolerance. Interval 1 is

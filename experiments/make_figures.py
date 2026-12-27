@@ -267,7 +267,7 @@ def tab_horizon():
 
 # ---------------- Tables: main (simulated) ----------------
 def tab_main():
-    R = load_over("main", "main_tuned")      # round 2: P2/P3 rows re-tuned on the extended grid
+    R = load_over("main", "main_tuned")      # P2/P3 rows re-tuned on the extended grid
     for tag in ["P1", "P2", "P3"]:
         for c in [0.1, 0.3, 1.0]:
             lines = []
@@ -345,7 +345,7 @@ def pop_stats():
     return st
 
 def tab_real():
-    R = load_over("real", "real_tuned")      # round 2: P2 rows re-tuned on the extended grid
+    R = load_over("real", "real_tuned")      # P2 rows re-tuned on the extended grid
     st = pop_stats()
     for eps in [0.02, 0.03]:
         hdr = [f"$N$ / error / sat. & " + " & ".join(
