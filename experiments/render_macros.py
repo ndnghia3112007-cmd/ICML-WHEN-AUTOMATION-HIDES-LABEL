@@ -52,7 +52,7 @@ AFTER = {"posthoc-20261222": "Ph", "matched-reference-20261222": "Fr", "full-wei
          "runnable-rules-20261223": "Rr", "link-control-20261223": "Lk",
          "plan-policy-20261224": "Pl", "plan-example-20261224": "Pe", "plan-small-20261224": "Px",
          "proved-scale-20261224": "Ps", "matched-pilot-20261224": "Mp", "bet-start-20261225": "Bt",
-         "cost-parts-20261225": "Cp"}
+         "cost-parts-20261225": "Cp", "price-pairs-20261227": "Dp", "plan-knots-20261227": "Pk"}
 # a value is plain text (thousands separator {,} allowed), \notrendered, or a wrapped negative
 LINE = re.compile(r"^(\\newcommand\{\\([A-Za-z]+)\})\{((?:[^{}]|\{,\})*|\\ensuremath\{[^{}]*\})\}(.*)$")
 

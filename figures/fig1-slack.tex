@@ -10,14 +10,14 @@
 \def\limitTwice{830,41.5}
 \def\limitTwiceX{830}
 % END data
-\begin{tikzpicture}[x=.069mm,y=.56mm,font=\scriptsize]
+\begin{tikzpicture}[x=.0665mm,y=.56mm,font=\scriptsize]
 \fill[black!7] (0,0) rectangle (700,57);
 \fill[cCertBg!70] (700,0) rectangle (1000,57);
 \node[anchor=south,align=center] at (350,57) {\textbf{automated}: labels hidden};
 \node[anchor=south,align=center] at (850,57) {\textbf{deferred}: labels free};
 \draw[->] (0,0)--(1030,0);
 \draw[->] (0,0)--(0,60);
-\node[rotate=90,anchor=south] at (-8,28) {misroutes per $1{,}000$};
+\node[rotate=90,anchor=south] at (-52,28) {misroutes per $1{,}000$};
 \draw[black!60] (0,0)--(1000,50);
 \node[black!70,rotate=22,anchor=south] at (330,17) {risk budget ($5\%$)};
 \drawTwiceHidden{thick,cIn,densely dashed}
@@ -29,14 +29,20 @@
 \node[anchor=east] at (692,18.2) {slack $21$};
 \node[anchor=east] at (692,39.5) {$35$ allowed};
 \node[anchor=east] at (692,6) {$14$ hidden};
+\node[anchor=west,cMon!80!black,inner sep=1.5pt] at (704,9.6) {$14$};
+\node[anchor=west,cIn,inner sep=1.5pt] at (704,32.2) {$28$};
+\draw[black!70,densely dashed,thick] (25,53)--(85,53); \node[anchor=west,inner sep=2pt] at (85,53) {not seen};
+\draw[black!70,very thick] (250,53)--(310,53); \node[anchor=west,inner sep=2pt] at (310,53) {seen};
 \draw[cIn,densely dotted] (\limitTwice)--(\limitTwiceX,0);
 \draw[cMon,densely dotted] (\limitRouter)--(\limitRouterX,0);
 \fill[cIn] (\limitTwice) circle (1.4pt);
 \fill[cMon] (\limitRouter) circle (1.4pt);
+\foreach \y in {14,28,35} {\draw (0,\y)--(-10,\y); \node[anchor=east,inner sep=1pt] at (-12,\y) {$\y$};}
 \node[below] at (0,0) {$0$};
 \node[below] at (700,0) {$.70$};
 \node[below,cIn] at (822,0) {$.83$};
 \node[below,cMon!80!black] at (893,0) {$.88$};
 \node[below] at (1000,0) {$1$};
 \node[below] at (350,0) {tickets, easiest first};
+\node[below,inner sep=0pt] at (857,-6.5) {safe limits};
 \end{tikzpicture}

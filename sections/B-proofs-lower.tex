@@ -53,22 +53,22 @@ a threshold is safe if and only if $\tau\le\tau^\star_\pm$.
 \item \textbf{Gap.} $\tau^\star_--\tau^\star_+=\Delta/(2\kappa)$.
 \item \textbf{Acceptance rules.} Let $a:[0,1]\to[0,1]$ be measurable, with coverage
 $C(a)=\E[a(V)]$ and $\Phi_\pm(a)=\E_\pm[(L-\eps)a(V)]$, and let
-$m(a)=\int_0^{1/4}(1-a(v))\,dv$ be the mass of the easiest quarter that $a$ defers. Then
+$e(a)=\int_0^{1/4}(1-a(v))\,dv$ be the mass of the easiest quarter that $a$ defers. Then
 \begin{equation}\label{eq:accept}
-\Phi_+(a)\le0\quad\Longrightarrow\quad C(a)\ \le\ \tau^\star_+-m(a)\ =\ \tau^\star_--\frac{\Delta}{2\kappa}-m(a).
+\Phi_+(a)\le0\quad\Longrightarrow\quad C(a)\ \le\ \tau^\star_+-e(a)\ =\ \tau^\star_--\frac{\Delta}{2\kappa}-e(a).
 \end{equation}
 \end{enumerate}
 \emph{Proof of (d).} Let $x$, $y$ and $z$ be the integrals of $a$ over $[0,\frac14]$,
 $(\frac14,\frac12]$ and $(\frac12,1]$. Then $\Phi_+(a)=-(\frac\eps2-\Delta)x+\kappa z$, so
-$\Phi_+(a)\le0$ gives $z\le(\frac\eps2-\Delta)x/\kappa$. With $y\le\frac14$ and $x=\frac14-m(a)$,
+$\Phi_+(a)\le0$ gives $z\le(\frac\eps2-\Delta)x/\kappa$. With $y\le\frac14$ and $x=\frac14-e(a)$,
 \[
-C(a)=x+y+z\ \le\ \tfrac14+\Big(1+\frac{\eps/2-\Delta}{\kappa}\Big)\Big(\tfrac14-m(a)\Big)
-=\tau^\star_+-\Big(1+\frac{\eps/2-\Delta}{\kappa}\Big)m(a)\ \le\ \tau^\star_+-m(a),
+C(a)=x+y+z\ \le\ \tfrac14+\Big(1+\frac{\eps/2-\Delta}{\kappa}\Big)\Big(\tfrac14-e(a)\Big)
+=\tau^\star_+-\Big(1+\frac{\eps/2-\Delta}{\kappa}\Big)e(a)\ \le\ \tau^\star_+-e(a),
 \]
 and fact (c) gives the equality in \eqref{eq:accept}. \qed
 
 \noindent In words, a rule that defers easy items loses their coverage and also the slack that they
-provide for harder ones. With $m(a)\ge0$, no rule that is safe under $+$ covers more than the
+provide for harder ones. With $e(a)\ge0$, no rule that is safe under $+$ covers more than the
 threshold $\tau^\star_+$. The same computation with $\frac\eps2+\Delta$ in place of
 $\frac\eps2-\Delta$ gives $C(a)\le\tau^\star_-$ for every rule that is safe under $-$. On both
 instances $C^\star$ is therefore the largest safe coverage among all acceptance rules, not only among
@@ -113,9 +113,9 @@ informative observations in that transcript, including labels bought before depl
 \emph{Step 1: informative observations are costly.} We show that $\Reg^-_T\ge\ceff\,\E_-[N]$ with
 $\ceff=\min\{c,1\}$. Take a round $t<\sigma$ and condition on the past. The rule $a_t$ satisfies
 $\Phi_+(a_t)\le0$, so by \eqref{eq:accept} the shortfall $\tau^\star_--C(a_t)$ under $-$ is at least
-$m(a_t)$. An informative observation in this round is either:
+$e(a_t)$. An informative observation in this round is either:
 \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-\item the label of an item that the rule defers, which has probability $m(a_t)$ and so at most the
+\item the label of an item that the rule defers, which has probability $e(a_t)$ and so at most the
 shortfall, or
 \item an exploratory deferral of an eligible item, which costs $1$ in \cref{def:regret} whether or not
 its probability depends on $V_t$, or
@@ -196,7 +196,7 @@ $\frac14(\frac3{32})^{1/2}\approx0.0765>\frac1{14}$. In the second case $\Reg^-_
 \Cref{thm:lower} lets the learner choose how many labels to buy. The next result fixes the size of
 the batch, or the audit rate, and lets only $T$ grow.
 
-\begin{corollary}[Fixed batch, fixed audit rate \status{proved here}]\label{cor:fixed}
+\begin{corollary}[Fixed batch, fixed audit rate]\label{cor:fixed}
 \textbf{(i)} Let $\eps\in(0,\frac12]$, $\kappa\in[\eps/2,1-\eps]$, $\delta\in(0,\frac14)$,
 $\ell_\delta=\log\frac1{4\delta}$ and $n\ge1$. There is
 an instance, set by $\eps$, $\kappa$, $\delta$ and $n$ but not by $T$, that satisfies
@@ -258,7 +258,7 @@ $-\Phi_P(\tau)<0$. If $\tau\le d$, then $-\Phi_P(\tau)\le\Phi_{P'}(\tau)-\Phi_P(
 \noindent A learner is \emph{$\delta$-safe on a set of populations} if the bound of \cref{def:regret} holds for every
 member of the set. This asks for less than safety on every population.
 
-\begin{theorem}[Smooth risk and links \status{proved here}]\label{thm:link}
+\begin{theorem}[Smooth risk and links]\label{thm:link}
 Let $\eps\in(0,\frac12]$, $c>0$, $\delta\in(0,\frac14)$, $\ceff=\min\{c,1\}$ and
 $\ell_\delta=\log\frac1{4\delta}$. In (a) and (c) all populations have $V\sim\mathrm{Unif}(0,1]$, binary losses and a
 non-decreasing risk $r(v)=\E[L\mid V=v]$.
@@ -289,7 +289,7 @@ fails pays order $T^{2/3}$ on every one of these populations whose smooth risk i
 $r(v)=1/(1+e^{-\theta_0-\theta_1v})$ with $\theta_1>0$ and $0<\tau^\star<1$. Labels above $d$ cannot confirm the link, because two populations can agree on every
 item ranked above $d$ and differ in slack.
 
-\begin{proposition}[Sets with and without a link \status{proved here}]\label{prop:link-examples}
+\begin{proposition}[Sets with and without a link]\label{prop:link-examples}
 Fix $d\in(0,1)$, let $R=(1+\sqrt d)/(1-\sqrt d)$ and $x(v)=(2v-1-d)/(1-d)$. In (i) and (ii) take the populations
 with the stated risk that satisfy \cref{as:iid,as:density,as:margin} and have $\tau^\star\le d$.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=1pt]
@@ -428,7 +428,7 @@ lower bounds against learners that combine free and paid labels, and part (c).
 
 \subsection{The cost on a convex set of populations}
 \label{app:modulus}
-This subsection has the precise form of \cref{thm:main-link} and of \cref{thm:body-link}(a). The best worst-case cost on a convex set
+This subsection has the precise form of \cref{thm:main-link}(a) and (b) and of \cref{thm:body-link}(a) for threshold rules. \Cref{app:rules} covers other acceptance rules. The best worst-case cost on a convex set
 of populations with non-decreasing risk follows, up to logarithms, from a modulus of continuity, as in the estimation of a linear
 functional~\citep{donoho1991geometrizing}, with one addition: the learner may also buy labels.
 
@@ -457,7 +457,7 @@ which is at least $0$, by $P=P'$ and $\tau=0$. This is the largest slack that a 
 \end{equation}
 the labels that are bought, plus $T$ times the slack that stays undecided.
 
-\begin{theorem}[The cost on a convex set \status{proved here}]\label{thm:modulus}
+\begin{theorem}[The cost on a convex set]\label{thm:modulus}
 Let $\mathcal P$ be as above, $T\ge2$, $c>0$ and $\delta\in(0,\frac14)$. Learners use thresholds. Their audits and exploratory deferrals may depend on the score, and
 before deployment they see the scores of at most $T$ further i.i.d.\ items and may buy the label of any of them, at price $c$ each.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=1pt]
@@ -468,7 +468,7 @@ $\sup_{P\in\mathcal P}\Reg_T\le\frac Cm\log^3\!\big(\frac T\delta\big)\,(\mathca
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Rates \status{proved here}]\label{cor:modulus}
+\begin{corollary}[Rates]\label{cor:modulus}
 Let $\mathcal P$ be as in \cref{thm:modulus}.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item \textbf{Always between $\sqrt T$ and $T^{2/3}$.} If $T\ge\ceff^{-2}\tau_0^{-3}$, then $\mathcal R_{\mathcal P}(T)\le2\ceff^{1/3}T^{2/3}$. If two members have different safe limits and
@@ -486,7 +486,7 @@ for which the inequalities for $\Phi_P(\tau_0)$ and for the range of $r_P$ are s
 \noindent By (iv), knowing that risk is linear up to an error $\xi$ lowers the exponent only if $\xi$ is below order $T^{-1/3}$, which is $1\%$ at $T=10^6$. The bound $d<1$ in (iv) cannot be dropped. Without it, if some line has safe limit $1$ and another does not, even $\xi=0$ costs order $T^{2/3}$, by (ii). A learner that automates everything sees no label for free. With $d$ close to $1$ the constant is large: at $\xi=0$ the proof gives
 $\mathcal R_{\mathcal L_0}(T)\le5(1-d)^{-3/2}\sqrt T$, which improves on the order $T^{2/3}$ only if $1-d$ is above order $T^{-1/9}$. In (v), $\beta$ takes every value in $(0,1)$ as $\nu$ varies.
 
-\begin{proposition}[A lower cost needs a link \status{proved here}]\label{prop:sharp-link}
+\begin{proposition}[A lower cost needs a link]\label{prop:sharp-link}
 Let $\mathcal P$ be as in \cref{thm:modulus}, with two different safe limits.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item Let $M^\star\in(0,\infty]$ be the smallest $M$ for which \eqref{eq:link} holds with $\beta=1$ and $\xi=0$, and $\infty$ if there is none. Then $\mathcal R_{\mathcal P}(T)\le M^\star\sqrt T$ for every $T$, and $\mathcal R_{\mathcal P}(T)/\sqrt T\to M^\star$ as $T\to\infty$.
@@ -649,7 +649,7 @@ Subtract $(\bar r-\eps)\int_0^\tau(1-a)$ on both sides. The left side becomes $(
 \end{proof}
 \noindent With $\tau=\tau^\star_{P'}$ the lemma says that no safe rule covers more than the safe limit, so \cref{def:regret} compares with the best safe rule too. A rule that defers items below $\tau$ and accepts others above it loses at least the integral. This loss is small only for items whose risk is close to the risk at $\tau$.
 
-\begin{theorem}[Every acceptance rule \status{proved here}]\label{thm:rules}
+\begin{theorem}[Every acceptance rule]\label{thm:rules}
 Let $\mathcal P$, $T$, $c$, $\delta$ and $\theta$ be as in \cref{thm:modulus}, and let learners be as there, but with any acceptance rule in each round. Consider a learner that is $\delta$-safe on $\mathcal P$.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item \textbf{General bound.} Let $\eta\in(0,1]$. For $P,P'\in\mathcal P$ and $\tau<1$ let $v_\eta$ be the supremum of the $v\le\tau$ at which both risks are at least $\eta$ below their limits at $\tau^+$, or $0$ if there is none. Define $\Omega^\eta_T(B)$ as in \eqref{eq:mod-omega}, with $J^{v_\eta}_{T,B}$ in place of $J^\tau_{T,B}$. So labels between $v_\eta$ and $\tau$, where one of the two risks is within $\eta$ of its limit at $\tau^+$, count as free, and only $\tau<1$ count in $\Omega^\eta_T$. Then
@@ -713,7 +713,7 @@ Z_s(\tau)=\frac{h(V_s)\,(L_s-\eps)\,\1\{V_s>u\}+\xi B_u}{H_u} .
 So the labels in $(u,\tau]$ are used as they are, and those above $u$ also predict the part that is hidden. Certify $\tau$ once $W_t(\tau)=\frac1J\sum_{j\le J}\prod_{s\le t}(1-2^{-j}Z_s(\tau))\ge K/\delta$,
 and move to the largest certified grid point if it lies above $u$. The product for $\tau$ stops when the policy operates at $\tau$ or above, and at $u=1$ nothing is left to test.
 
-\begin{proposition}[Trusting a line \status{proved here}]\label{prop:explicit}
+\begin{proposition}[Trusting a line]\label{prop:explicit}
 Let $V\sim\mathrm{Unif}(0,1]$, let losses be binary and $\xi\in[0,1]$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item If $\sup_v|r(v)-\ell(v)|\le\xi$ for some affine $\ell$, then \textsc{Link}$(\xi)$ has $\P(\exists t\ge1:\Phi(\tau_t)>0)\le\delta$.
@@ -767,7 +767,7 @@ Let $\mathcal P$ be as in \cref{app:modulus} and let $r_P=\sum_{i\le p}\theta_i\
 \end{equation}
 This is a linear program in $2p$ variables. If it has no feasible point, no member is unsafe at $\tau$, and we call $\tau$ \emph{clear}. If $\hat x\le0$, we drop $\tau$. Otherwise let $g=r_P-r_{P'}$ at a solution. If $\sqrt{J^u(g)}\le2$, stop. If not, add the cut $G=\mu_gg/\sqrt{J^u(g)}$.
 
-\begin{lemma}[What the program returns \status{proved here}]\label{lem:plan}
+\begin{lemma}[What the program returns]\label{lem:plan}
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item The loop stops after finitely many programs, and $\hat x\le2\,\Omega_n(B)$ then. If $\hat x\le0$, no member has slack at $\tau$.
 \item Suppose the loop stops with $\hat x>0$, with cuts $G_i=\mu_ig_i/\sqrt{J^u(g_i)}$ and optimal multipliers $\alpha_i\ge0$ of their inequalities, and let $A=\sum_i\alpha_i$. Then $A\le\hat x$. If $A=0$, no member has slack above $\hat x$ at $\tau$. If $A>0$, let
@@ -818,7 +818,7 @@ W(\tau)=\frac1{2J}\sum_{i\le J}\Big(\Pi_{i,0}(\tau)+\sum_{e\le j}\frac{\Pi_{i,e}
 Move to the largest target that is certified or clear, if there is one.
 \end{enumerate}
 
-\begin{theorem}[A computable policy \status{proved here}]\label{thm:plan}
+\begin{theorem}[A computable policy]\label{thm:plan}
 Let $\mathcal P$ be as above, with losses binary and $V$ uniform.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=1pt]
 \item \textbf{Safety.} $\P(\exists t\ge1:\Phi_P(\tau_t)>0)\le\delta$ for every $P\in\mathcal P$. This holds for any budgets, any bounded weights $h_\tau$, any density $\mu\le N_j$ that is $N_j$ above $u$, and any $z_\tau\le\min\{\langle h_\tau\mu,r_{P'}\rangle:P'\in\mathcal P,\Phi_{P'}(\tau)\ge0\}$ that are fixed at the start of the epoch, with $Z_s(\tau)=0$ if $H_\tau=0$, as long as no target is called clear that is not.
@@ -884,7 +884,7 @@ $\eps q>m$, keep $a$ and stop testing for the rest of the epoch. Then $n_j<\frac
 \end{equation}
 on every instance that satisfies \cref{as:iid}. A $\delta$-safe learner meets this with $\alpha=0$. Regret is as in \cref{def:regret}, with coverage $C(a_t)$ in place of $F(\tau_t)$.
 
-\begin{theorem}[Tolerance and price \status{proved here}]\label{thm:average}
+\begin{theorem}[Tolerance and price]\label{thm:average}
 \textbf{(a)} Let $\eps$, $\kappa$, $c$, $\ceff$ and $\ell_\delta$ be as in \cref{thm:lower}, $\delta\le\frac1{16}$, $T\ge3\ceff\kappa\ell_\delta/\eps^2$ and
 $\alpha\le.09\,(\ceff\eps\kappa\ell_\delta/T)^{1/3}$. On one of two instances as in \cref{thm:lower}, every learner that is $(\delta,\alpha)$-safe on average has
 $\Reg_T\ge\frac1{90}(\ceff\eps\ell_\delta)^{1/3}\kappa^{-2/3}T^{2/3}$.
@@ -896,11 +896,11 @@ So the price stays of order $T^{2/3}$ while $\alpha$ is at most a small constant
 \begin{proof}
 \emph{(a)} Take the two instances of the first subsection with $\Delta=(3\ceff\eps\kappa\ell_\delta/(64T))^{1/3}$. The condition on $T$ gives $\Delta\le\eps/4$, and $\alpha\le\Delta/4$ since $\frac14(\frac3{64})^{1/3}>.09$. The proof of \eqref{eq:accept} with $\Phi_\pm(a)\le\alpha$ has $z\le((\frac\eps2\mp\Delta)x+\alpha)/\kappa$, and hence
 \begin{equation}\label{eq:accept-avg}
-\Phi_\pm(a)\le\alpha\quad\Longrightarrow\quad C(a)\le\tau^\star_\pm+\frac\alpha\kappa-m(a) .
+\Phi_\pm(a)\le\alpha\quad\Longrightarrow\quad C(a)\le\tau^\star_\pm+\frac\alpha\kappa-e(a) .
 \end{equation}
-The maps $\Phi_\pm$ and $C$ are linear in $a$ and $m$ is affine. So \eqref{eq:accept-avg} applies to $\bar a=\frac1T\sum_ta_t$, whose $\Phi_\pm$, $C$ and $m$ are the averages over the rounds.
+The maps $\Phi_\pm$ and $C$ are linear in $a$ and $e$ is affine. So \eqref{eq:accept-avg} applies to $\bar a=\frac1T\sum_ta_t$, whose $\Phi_\pm$, $C$ and $e$ are the averages over the rounds.
 
-Work under $-$. Let $M=\sum_tm(a_t)$, and let $N'$ count the labels of items with $V\le\frac14$ that come from audits, from exploratory deferrals or from purchases before deployment. Let $\Xi=M+N'$, and let $W$ be the sum of $(\tau^\star_--C(a_t))_+$ over the rounds, of $c$ for every audit and purchase and of $1$ for every exploratory deferral, so that $\Reg^-_T=\E_-[W]$. Let $G_\pm$ be the event that $\frac1T\sum_t\Phi_\pm(a_t)\le\alpha$. The learner is safe on average under both instances, so $P_+(G_+^c)\le\delta$ and $P_-(G_-^c)\le\delta$.
+Work under $-$. Let $M=\sum_te(a_t)$, and let $N'$ count the labels of items with $V\le\frac14$ that come from audits, from exploratory deferrals or from purchases before deployment. Let $\Xi=M+N'$, and let $W$ be the sum of $(\tau^\star_--C(a_t))_+$ over the rounds, of $c$ for every audit and purchase and of $1$ for every exploratory deferral, so that $\Reg^-_T=\E_-[W]$. Let $G_\pm$ be the event that $\frac1T\sum_t\Phi_\pm(a_t)\le\alpha$. The learner is safe on average under both instances, so $P_+(G_+^c)\le\delta$ and $P_-(G_-^c)\le\delta$.
 
 \emph{Safe under $+$ is costly.} On $G_+$, \eqref{eq:accept-avg} and fact (c) give
 $W\ge T(\tau^\star_--C(\bar a))\ge T(\frac\Delta{2\kappa}-\frac\alpha\kappa)\ge\frac{T\Delta}{4\kappa}$.
@@ -910,7 +910,7 @@ $W\ge T(\tau^\star_--C(\bar a))\ge T(\frac\Delta{2\kappa}-\frac\alpha\kappa)\ge\
 Let $n=3\eps\ell_\delta/(128\Delta^2)$. By the choice of $\Delta$, $\ceff n=T\Delta/(2\kappa)$. Also $n\ge3\ell_\delta/(8\eps)\ge\frac34\log4>1$. Suppose that $\Reg^-_T<T\Delta/(32\kappa)$. By Markov's inequality, $P_-(G_+)<\frac18$. On $G_-\cap\{\Xi>n\}$ we have $W\ge\frac{T\Delta}{2\kappa}-\frac{T\Delta}{4\kappa}=\frac{T\Delta}{4\kappa}$, so
 $P_-(\Xi>n)<\delta+\frac18$. With $E=G_+^c\cap\{\Xi\le n\}$ this gives $P_-(E)>1-\frac18-\frac1{16}-\frac18>\frac12$, while $P_+(E)\le\delta$.
 
-Stop the transcript before the first purchase of a label with $V\le\frac14$ that would make the number of these purchases exceed $n$, or before the first round $t$ in which $m(a_1)+\dots+m(a_t)$ plus the part of $N'$ seen before round $t$ exceeds $n$. This is a stopping time, because $a_t$ is chosen from the past. On $\{\Xi\le n\}$ nothing is cut off, so the stopped transcript determines $E$. In each round a deferral by the rule shows an informative label with conditional probability $m(a_t)$, so the expected number of informative labels in the stopped transcript is the expectation of $\Xi$ at that time, which is at most $n+1$. By \eqref{eq:info} for stopped transcripts and the data-processing inequality for $E$,
+Stop the transcript before the first purchase of a label with $V\le\frac14$ that would make the number of these purchases exceed $n$, or before the first round $t$ in which $e(a_1)+\dots+e(a_t)$ plus the part of $N'$ seen before round $t$ exceeds $n$. This is a stopping time, because $a_t$ is chosen from the past. On $\{\Xi\le n\}$ nothing is cut off, so the stopped transcript determines $E$. In each round a deferral by the rule shows an informative label with conditional probability $e(a_t)$, so the expected number of informative labels in the stopped transcript is the expectation of $\Xi$ at that time, which is at most $n+1$. By \eqref{eq:info} for stopped transcripts and the data-processing inequality for $E$,
 \[
 (n+1)\frac{32\Delta^2}{3\eps}\ge\mathrm{kl}\big(P_-(E)\Vert P_+(E)\big)\ge\mathrm{kl}\big(\tfrac12\Vert\delta\big)>\tfrac12\ell_\delta .
 \]
@@ -919,7 +919,7 @@ But $n>1$ gives $(n+1)\frac{32\Delta^2}{3\eps}<2n\frac{32\Delta^2}{3\eps}=\frac1
 \emph{(b)} Let $\hat\Phi(\tau)$ be the mean of $(L_i-\eps)\1\{V_i\le\tau\}$ over the batch, and let $\hat\tau$ be the largest $\tau\in\{0,\frac1K,\dots,1\}$ with $\hat\Phi(\tau)\le\alpha/2$. The terms lie in an interval of length $1$, so by Hoeffding's inequality and a union bound over the $K$ positive grid points, all errors $|\hat\Phi-\Phi|$ are at most $\alpha/4$ with probability at least $1-2K\exp(-n\alpha^2/8)\ge1-\delta'$. On this event $\Phi(\hat\tau)\le\frac34\alpha$. Let $\tau'$ be the smallest grid point that is at least $\tau^\star$. Then $\Phi(\tau')\le\Phi(\tau^\star)+\frac1K\le\alpha/4$, so $\hat\Phi(\tau')\le\alpha/2$ and $\hat\tau\ge\tau'\ge\tau^\star$. No coverage is lost. Off this event the loss is at most $T$, which adds at most $T\delta'\le1$.
 \end{proof}
 
-\begin{corollary}[Realized errors \status{proved here}]\label{cor:realized}
+\begin{corollary}[Realized errors]\label{cor:realized}
 Let $I_t$ indicate that the rule accepts item $t$, whether it is then audited, deferred on purpose or neither, and let $0<\delta<\delta'\le\frac1{16}$. Suppose that $\P(\sum_t(L_t-\eps)I_t>0)\le\delta$ on every instance that satisfies \cref{as:iid}, that is, the share of errors among all accepted items of the run is at most $\eps$. Then the bound of \cref{thm:average}(a) with $\delta'$ in place of $\delta$ holds for all $T\ge T_0$, where $T_0$ depends on $\eps$, $\kappa$, $c$, $\delta$ and $\delta'$ only.
 \end{corollary}
 \begin{proof}
@@ -929,7 +929,7 @@ $T_0$ is large, about $10^{11}$ at $\eps=\kappa=.1$, $c=1$, $\delta=.05$ and $\d
 
 \paragraph{A limit at every score.} Now each automated score must be safe on its own. Let $r$ be non-decreasing, let $\tau^\circ=\sup\{v:r(v)\le\eps\}$, or $0$ if there is no such $v$, and call a learner \emph{$\delta$-safe at every score} if $\P(\exists t:\tau_t>\tau^\circ)\le\delta$ on every such instance. Regret charges $(\tau^\circ-\tau_t)_+$ in place of the shortfall in \cref{def:regret}. The margin condition is $\eps-r(\tau^\circ-x)\ge\kappa x$ for $0<x\le\rho$, where $\rho\le\tau^\circ$. The automated region then has no slack to spend, and in the worst case hidden labels do not change the exponent of $T$.
 
-\begin{proposition}[Safety at every score \status{proved here}]\label{prop:score}
+\begin{proposition}[Safety at every score]\label{prop:score}
 Let $V$ be uniform, $r$ non-decreasing and $\kappa\le1$.
 \textbf{(a)} Some policy is $\delta$-safe at every score, buys no label, never explores, knows neither $T$ nor $\kappa$, and has
 $\Reg_T\le14\kappa^{-1}(\log(T^2/\delta))^{1/2}T^{2/3}+C(\log(T^2/\delta))^{3/2}(\kappa\rho)^{-3}$ under the margin condition, for $T\ge2$ and an absolute constant $C$.

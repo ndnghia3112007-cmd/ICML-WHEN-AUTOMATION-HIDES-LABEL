@@ -6,8 +6,37 @@ end of round $s$, including the learner's internal randomness. The quantities $\
 $q_s$, $w_s$ and $\pi_s(\cdot)$ are $\cF_{s-1}$-measurable. The action $\tau=0$ accepts the empty set, so $\Phi(0)=0$ without an assumption on score atoms. Throughout these finite-horizon bounds take $T\ge2$ and $0<\delta\le1/2$. Recall
 $\Lambda=\{2^{-1},\dots,2^{-J}\}$ with $2^{-J}\le T^{-1/2}$. Safety does not require the last
 condition. $Q_t=\sum_{s\le t}q_s$ is the available audit mass, not the realized number of paid
-labels. Results marked \status{proved here} are proved in this paper, and \status{established}
-denotes cited results.
+labels. \Cref{tab:notation} collects the notation. All numbered results are proved here unless a source is cited.
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Notation.}
+\label{tab:notation}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.40\textwidth}l>{\raggedright\arraybackslash}p{.34\textwidth}@{}}
+\toprule
+$V$, $F$, $\fbar$ & score, its distribution, largest density ($\fbar=1$ after the coverage transform) &
+$c$, $\ceff$ & price of a label in items of coverage, $\min\{c,1\}$\\
+$r(v)$ & risk $\E[L\mid V=v]$ of an item with score $v$ &
+$\eps$, $\delta$ & risk budget, allowed failure probability\\
+$\Phi(\tau)$ & excess loss mass \eqref{eq:phi}. The slack is $-\Phi(\tau)$ &
+$K$, $J$, $\Lambda$ & grid points, bet sizes, set of bets $\{2^{-1},\dots,2^{-J}\}$\\
+$\tau^\star$, $C^\star$ & safe limit, largest safe coverage &
+$\ell_\delta$, $\ell$ & $\log\frac1{4\delta}$ (lower bounds), $\log(K/\delta)$ (certificate, $\log(1/\delta)$ with FS)\\
+$\kappa$, $\rho$ & slope and width of the margin A3 &
+$\lbar$ & $\log(2KJT^2/\delta)$ in \cref{thm:upper,thm:full}\\
+$q_t$, $p_t$, $\pi_t(v)$ & audit rate, exploration rate, probability that a label at score $v$ is seen &
+$T_{\max}$, $\ell_{\max}$ & cap on the horizon, $\log(4KT_{\max}^3J/\delta)$ (\cref{thm:one-run})\\
+$w_t$, $W_t(\tau)$ & weight in \eqref{eq:zeta}, e-process for $\tau$ &
+$\gamma$, $\gamma_H$, $\hat\kappa$ & audit scale in $q_t=\min\{1,\gamma t^{-1/3}\}$, its first-order value (\cref{prop:gammaH}), guess of $\kappa$\\
+$a(v)$, $e(a)$ & acceptance rule, probability that an item is easy and $a$ defers it (\cref{thm:lower}) &
+$B$, $n(v)$ & bought labels and their density in \eqref{eq:J} ($N(v)$ in \cref{app:modulus}). In \cref{app:upper}, $B$ is the block length\\
+$\mathcal P$, $m$, $b$ & known set of populations, its least slack at $\tau_0$, bound on its risks (\cref{as:set}) &
+$\beta$, $\xi$, $M$ & exponent, error and constant of a link \eqref{eq:link}\\
+$\Omega_T(B)$, $\mathcal R_{\mathcal P}(T)$ & slack that the labels can miss, cost of $\mathcal P$ \eqref{eq:price} &
+points & $100\cdot\Reg_T/T$, the unit of all measured costs\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Algorithm and variants}
 \label{app:algorithm}
@@ -29,9 +58,9 @@ $W_t(\tau)\ge K/\delta$.
 threshold never falls, even if the distribution changes.
 & Anytime safety, also for the certificates issued after an override (\cref{thm:safety}).
 Stationary rate under A1 to A3 (\cref{thm:upper}).\\\addlinespace
-\AC, union, one run (\cref{alg:ac}) & As above, with $w_s=1$ while $\tau_s=0$. The grid is fixed for a cap $N$ and the audit scale for a guess $\hat\kappa$.
+\AC, union, one run (\cref{alg:ac}) & As above, with $w_s=1$ while $\tau_s=0$. The grid is fixed for a cap $T_{\max}$ and the audit scale for a guess $\hat\kappa$.
 & As \AC.
-& Anytime safety. Stationary rate at every $T\le N$ under A1 to A3 for any guess, with $\kappa^{-1}$ in place of $\kappa^{-2/3}$ (\cref{thm:one-run}).\\\addlinespace
+& Anytime safety. Stationary rate at every $T\le T_{\max}$ under A1 to A3 for any guess, with $\kappa^{-1}$ in place of $\kappa^{-2/3}$ (\cref{thm:one-run}).\\\addlinespace
 \ACtwo, union & Every observed label, through \eqref{eq:zeta} and at full weight through
 \eqref{eq:zetaplus}, with dyadic and plug-in bets. The four processes are averaged and certify at
 $K/\delta$.
@@ -47,7 +76,7 @@ Restarted \AC, union (\cref{app:policy-run}) & As \AC, with new evidence at leve
 a slope measured in epoch $j-1$.
 & As \AC. Certificates of earlier epochs are kept.
 & Anytime safety. Stationary rate without knowing $T$ or $\kappa$ under A1 to A3, and with the exponent of
-$\kappa$ from \cref{thm:upper} up to $(\bar\kappa/\kappa)^{1/3}$ under A4 (\cref{thm:adaptive}).\\\addlinespace
+$\kappa$ from \cref{thm:upper} up to $(\bar\kappa/\kappa)^{1/3}$ under \cref{as:margin2} (\cref{thm:adaptive}).\\\addlinespace
 Batch, union & $n$ labels at weight one, bought before deployment or taken from $n$ rounds of full
 deferral. Certifies at $K/\delta$.
 & Once, after the last label of the batch.
@@ -141,7 +170,7 @@ $\BhUseHi\cdot10^8$, depending on the cell, and the condition $A^\bullet\le n^\s
 $\rho=\eps/(16\kappa)$, the width on the instances of \cref{thm:lower}, the first range becomes
 $\BhUseHardLo\cdot10^9$ to $\BhUseHardHi\cdot10^9$. For \cref{thm:adaptive}(b), with
 $\bar\kappa=\kappa$ and $T_0$ computed from its definition, the range at $\rho=.05$ is $\BhAdLo\cdot10^8$ to
-$\BhAdHi\cdot10^9$. For \cref{thm:one-run} with cap $N=T$, on the $\LhCells$ cells of \cref{tab:price-main}, it is $\BhOneLo\cdot10^7$ to $\BhOneHi\cdot10^9$ at the right guess, and at most
+$\BhAdHi\cdot10^9$. For \cref{thm:one-run} with cap $T_{\max}=T$, on the $\LhCells$ cells of \cref{tab:price-main}, it is $\BhOneLo\cdot10^7$ to $\BhOneHi\cdot10^9$ at the right guess, and at most
 $\BhOneOffHi\cdot10^{10}$ with a guess off by a factor of $10$.
 \item \textbf{\Cref{cor:kappa}.} The two parts are proved separately below: for any fixed
 $\gamma>0$ the leading term is $(10.5(\fbar/\kappa)(\eps\lbar)^{1/2}\gamma^{-1/2}+1.5c\gamma)T^{2/3}$,
@@ -255,8 +284,17 @@ The condition $\Phi(\tau)\le0$ means $\E[L\1\{V\le\tau\}]\le\eps F(\tau)$. There
 $\E[(L-\eps)^2\1\{V\le\tau\}]\le\eps F(\tau)+\eps^2F(\tau)\le2\eps$.
 \end{proof}
 
-\subsection{Proof of \cref{thm:safety} (anytime safety)}
-Fix a grid point $\tau$ with $\Phi(\tau)>0$, and fix $\lambda\in\Lambda$, so
+\subsection{Anytime safety}
+\label{app:safety}
+\begin{theorem}[Anytime safety]\label{thm:safety}
+Assume only \cref{as:iid} and the observation model of \cref{sec:setting}. Let $(w_s)$ be predictable weights with
+$0<w_s\le\min_v\pi_s(v)$ in \eqref{eq:zeta} ($w_s=q_s$ in deployment rounds with $p_s=0$, $w_s=1$ while $\tau_s=0$, and $w_s=1$ for offline labels drawn i.i.d.\ from the deployment distribution).
+Then, for any fixed grid, audit
+schedule and stopping rule, also if certificates are checked only after blocks of rounds, \algname satisfies
+$\P\big(\exists t:\Phi(\tau_t)>0\big)\le\delta$.
+\end{theorem}
+
+\noindent\emph{Proof.} Fix a grid point $\tau$ with $\Phi(\tau)>0$, and fix $\lambda\in\Lambda$, so
 $\lambda\le\frac12$. Let $M^\lambda_t=\prod_{s\le t}(1-\lambda\zeta_s(\tau))$.
 \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
 \item By \cref{lem:incr}(i), each factor lies in $[\frac12,\frac32]$, so
@@ -283,7 +321,7 @@ known propensity $\pi_s$ on $\{V\le\tau_s\}$ to $p_s+(1-p_s)q_s$. \qed
 $W_t(\tau_k)\ge1/\delta$ and every earlier point is certified. It is as safe at this lower level (\cref{thm:fs}), but one hard point
 blocks every later one, so it has no regret guarantee in general.
 
-\begin{theorem}[Fixed-sequence safety \status{proved here}]\label{thm:fs}
+\begin{theorem}[Fixed-sequence safety]\label{thm:fs}
 Assume only \cref{as:iid} and the observation model of \cref{sec:setting}. \AC-FS with start index $k_0$ (defined in \cref{app:precise})
 satisfies $\P(\exists t:\Phi(\tau_t)>0)\le\delta$.
 \end{theorem}
@@ -300,7 +338,7 @@ a single Ville bound suffice: if points below $\tau_{k_0}$ were also certified a
 level $1/\delta$, each unsafe one would carry its own probability $\delta$ with no
 ordering to chain them. \qed
 
-\begin{proposition}[A batch first \status{proved here}]\label{prop:start}
+\begin{proposition}[A batch first]\label{prop:start}
 Let losses be binary and assume only \cref{as:iid} and the observation model of \cref{sec:setting}. Fix the grid, $k_0$ and $n_0$ before any label is seen. Buy $n_0$ labels on items drawn i.i.d.\ from the
 deployment distribution and independent of the stream. If $m$ of these items have $V\le\tau$ and $e$ of them are errors, the $p$-value of $\tau$ is $\P(\mathrm{Bin}(m,\eps)\le e)$, which is $1$ for $m=0$. Let $\hat k$ be the last index of the unbroken sequence from $k_0$ on with $p$-values at
 most $\delta/2$, and $\hat k=0$ if $\tau_{k_0}$ fails. Then run \AC or \AC-FS at level $\delta/2$ with initial threshold $\tau_{\hat k}$, with the same $n_0$ labels as its first
@@ -350,7 +388,7 @@ mean can be negative once $\tau_s$ is itself unsafe. The proof therefore stops e
 process just before the first unsafe operation. Up to that time the sign is right, and an
 unsafe operation would need a certificate issued earlier. The stop is only a proof device.
 
-\begin{theorem}[Safety of \ACtwo \status{proved here}]\label{thm:acplus}
+\begin{theorem}[Safety of \ACtwo]\label{thm:acplus}
 Assume only \cref{as:iid}, the observation model of \cref{sec:setting}, a fixed grid, and predictable audit and exploration probabilities $(q_s,p_s)$, with positive observation propensities wherever an
 IPW component is used. Full-weight-only certificates allow zero propensities. Operate at the largest certified point (or full deferral if none). Certify
 each grid point from a fixed convex combination of processes
@@ -442,7 +480,7 @@ at $\tau=1$ equal to $-.025$. Score-dependent audit rates therefore need the IPW
 mean is $w_s\Phi(\tau)$ for any $w_s\le\min_v\pi_s(v)$. After a distribution change the theorem does not apply. \qed
 
 \subsection{Certification time: statement and proof}
-\begin{lemma}[Certification time \status{proved here}]\label{lem:cert}
+\begin{lemma}[Certification time]\label{lem:cert}
 Assume \cref{as:iid}, the observation model of \cref{sec:setting}, $w_s=q_s$ and a deterministic audit schedule with $q_s\in(0,1]$. With probability at least $1-1/T$, simultaneously for all
 $t\le T$ and $\tau\in\grid$: if $\Phi(\tau)\le-g_t$, $g_t:=7\sqrt{\eps\lbar/Q_t}+13\lbar/Q_t$,
 then $\tau$ is certified by the end of round $t$.
@@ -516,12 +554,12 @@ the lemma holds with $\ell_c$ replaced by $\ell_c+\log(1/\omega_{i_0})$, i.e.\ w
 $\lbar$ replaced by $\lbar+\log4$ for \ACtwo. Nothing else changes.
 
 \paragraph{Weight one while every item is deferred.} As long as $\tau_s=0$ every label is observed, so
-$\min_v\pi_s(v)=1$ and \eqref{eq:zeta} allows $w_s=1$. Let $N\ge T$ be a fixed cap on the horizon, $2^{-J}\le N^{-1/2}$, $p_s=0$, and use
-$w_s=1$ while $\tau_s=0$ and $w_s=q_s$ afterwards. \Cref{lem:cert} then holds with $T$ replaced by $N$ and with
-$\lbar=\log(4KN^3|\Lambda|/\delta)$, for the same $Q_t=\sum_{s\le t}q_s$.
+$\min_v\pi_s(v)=1$ and \eqref{eq:zeta} allows $w_s=1$. Let $T_{\max}\ge T$ be a fixed cap on the horizon, $2^{-J}\le T_{\max}^{-1/2}$, $p_s=0$, and use
+$w_s=1$ while $\tau_s=0$ and $w_s=q_s$ afterwards. \Cref{lem:cert} then holds with $T$ replaced by $T_{\max}$ and with
+$\lbar$ replaced by $\ell_{\max}=\log(4KT_{\max}^3|\Lambda|/\delta)$, for the same $Q_t=\sum_{s\le t}q_s$.
 
 \noindent\emph{Proof.} The weights now depend on the past, so \cref{lem:freedman} cannot be applied to them directly. Certificates are kept, so
-$\tau_s=0$ holds exactly for the rounds $s\le\sigma$ for some $\sigma\ge1$ (possibly $\sigma=\infty$). For $r\in\{0,\dots,N\}$ let
+$\tau_s=0$ holds exactly for the rounds $s\le\sigma$ for some $\sigma\ge1$ (possibly $\sigma=\infty$). For $r\in\{0,\dots,T_{\max}\}$ let
 $w^{(r)}_s=1$ for $s\le r$ and $w^{(r)}_s=q_s$ for $s>r$, a deterministic sequence, and let
 \[
 \zeta^{(r)}_s(\tau)=(L_s-\eps)\1\{V_s\le\tau\}\ \text{ for }s\le r,\qquad
@@ -529,13 +567,13 @@ $w^{(r)}_s=1$ for $s\le r$ and $w^{(r)}_s=q_s$ for $s>r$, a deterministic sequen
 \]
 These increments are adapted to the $\sigma$-fields that also contain every loss, observed or not. Given this larger past, $(V_s,L_s)$ and the audit coin have the same
 law as before, and $\tau_s$ and $q_s$ are fixed. So (i) to (iii) of \cref{lem:incr} hold for $\zeta^{(r)}$ with weight $w^{(r)}$, and the proofs of \eqref{eq:E1} and
-\eqref{eq:E2} apply with $Q^{(r)}_t=\sum_{s\le t}w^{(r)}_s$. Take $\ell=\log(4KN^3)$. A union bound over $t\le N$, the $K$ grid points, the two events and the $N+1$
-values of $r$ fails with probability at most $2KN(N+1)e^{-\ell}=(N+1)/(2N^2)\le1/N$. Outside this event, put $r=\min\{\sigma,N\}$. The increments of the learner up to round $N$ are then
+\eqref{eq:E2} apply with $Q^{(r)}_t=\sum_{s\le t}w^{(r)}_s$. Take $\ell=\log(4KT_{\max}^3)$. A union bound over $t\le T_{\max}$, the $K$ grid points, the two events and the $T_{\max}+1$
+values of $r$ fails with probability at most $2KT_{\max}(T_{\max}+1)e^{-\ell}=(T_{\max}+1)/(2T_{\max}^2)\le1/T_{\max}$. Outside this event, put $r=\min\{\sigma,T_{\max}\}$. The increments of the learner up to round $T_{\max}$ are then
 $\zeta^{(r)}_s$, because every label of the first $r$ rounds is observed at weight one. The rest of the proof of \cref{lem:cert} applies with $Q^{(r)}_t$, and
 $Q^{(r)}_t\ge Q_t$, so a point with $\Phi(\tau)\le-g_t$ is certified by the end of round $t$. The remark on block updates in \cref{app:precise} is unchanged. \qed
 
 \subsection{Upper bound with $T$ and $\kappa$ known: statement and proof}
-\begin{theorem}[Upper bound \status{proved here}]\label{thm:upper}
+\begin{theorem}[Upper bound]\label{thm:upper}
 Assume \cref{as:iid,as:density,as:margin}, $K\ge2/\rho$, and
 $\gamma=\gamma^\star:=\big(3.5\,\fbar\,(\eps\lbar)^{1/2}/(c\kappa)\big)^{2/3}$ with $\lbar=\log(2KT^2|\Lambda|/\delta)$. Then
 \algname with $w_t=q_t$ in every round is $\delta$-safe and
@@ -597,7 +635,12 @@ $\gamma^\star=(a/2b)^{2/3}=(3.5(\fbar/\kappa)(\eps\lbar)^{1/2}/c)^{2/3}$. Its mi
 value is $(2^{1/3}+2^{-2/3})a^{2/3}b^{1/3}\le10.4\,c^{1/3}(\fbar/\kappa)^{2/3}(\eps\lbar)^{1/3}$.
 Multiplying by $T^{2/3}$ gives the leading term.
 
-\begin{corollary}[Mis-tuned scale and cheaper exploration \status{proved here}]\label{cor:kappa}\label{cor:hybrid}
+\emph{Step 5: burn-in.} $g_t\le\kappa\rho/2$ as soon as
+$7\sqrt{\eps\lbar/Q_t}\le\kappa\rho/4$ and $13\lbar/Q_t\le\kappa\rho/4$, i.e.\ as soon
+as $Q_t\ge A^\bullet$. Since $Q_t\ge\min\{t,\gamma t^{2/3}\}$, this holds for
+$t\ge\max\{A^\bullet,(A^\bullet/\gamma)^{3/2}\}$. \qed
+
+\begin{corollary}[Mis-tuned scale and cheaper exploration]\label{cor:kappa}\label{cor:hybrid}
 Under the assumptions of \cref{thm:upper}, any fixed $\gamma$ gives leading term
 $\big(10.5(\fbar/\kappa)(\eps\lbar)^{1/2}\gamma^{-1/2}+1.5c\gamma\big)T^{2/3}$, and
 $\gamma^\star$ computed with a guess $\hat\kappa=x\kappa$ in place of $\kappa$ loses the factor
@@ -631,40 +674,35 @@ $b=1.5\min\{c,1\}$. \qed
 \Cref{cor:kappa} holds for any fixed scale, and \cref{thm:upper} needs $T$ only through $K$, $J$ and $\lbar$. Together they cover a
 learner that knows a cap on the horizon and has a guess of the slope. We state this case for \cref{alg:ac}.
 
-\begin{theorem}[One run of \AC \status{proved here}]\label{thm:one-run}
-Let $N\ge2$, $K\ge\sqrt N$, $J\ge\frac12\log_2N$ and $\gamma>0$ be fixed in advance. Run \cref{alg:ac} with $q_t=\min\{1,\gamma t^{-1/3}\}$,
+\begin{theorem}[One run of \AC]\label{thm:one-run}
+Let $T_{\max}\ge2$, $K\ge\sqrt{T_{\max}}$, $J\ge\frac12\log_2T_{\max}$ and $\gamma>0$ be fixed in advance. Run \cref{alg:ac} with $q_t=\min\{1,\gamma t^{-1/3}\}$,
 $w_t=1$ while $\tau_t=0$ and $w_t=q_t$ afterwards, and with blocks, also fixed in advance, of at most $B$ rounds, in which the audit rate may be held at its value at the start. Under \cref{as:iid},
-$\P(\exists t\ge1:\Phi(\tau_t)>0)\le\delta$. Assume also \cref{as:density,as:margin} and $K\ge2/\rho$, and let $\lbar=\log(4KN^3J/\delta)$. Then, for every $T\le N$,
+$\P(\exists t\ge1:\Phi(\tau_t)>0)\le\delta$. Assume also \cref{as:density,as:margin} and $K\ge2/\rho$, and let $\ell_{\max}=\log(4KT_{\max}^3J/\delta)$. Then, for every $T\le T_{\max}$,
 \begin{align*}
-\Reg_T\le{}&\Big(10.5\,\frac{\fbar}{\kappa}\sqrt{\frac{\eps\lbar}{\gamma}}+1.5\,c\gamma\Big)T^{2/3}+14\,\frac{\fbar}{\kappa}\sqrt{\eps\lbar T}+\fbar\sqrt T\\
-&+\frac{13\fbar\lbar}{\kappa}\Big(1+\ln T+\frac{3T^{1/3}}{\gamma}\Big)+t_0+2+(1+c)B,
+\Reg_T\le{}&\Big(10.5\,\frac{\fbar}{\kappa}\sqrt{\frac{\eps\ell_{\max}}{\gamma}}+1.5\,c\gamma\Big)T^{2/3}+14\,\frac{\fbar}{\kappa}\sqrt{\eps\ell_{\max} T}+\fbar\sqrt T\\
+&+\frac{13\fbar\ell_{\max}}{\kappa}\Big(1+\ln T+\frac{3T^{1/3}}{\gamma}\Big)+t_0+2+(1+c)B,
 \end{align*}
-where $t_0\le\lceil\max\{A^\bullet,(A^\bullet/\gamma)^{3/2}\}\rceil$ and $A^\bullet$ is as in \cref{app:precise} with this $\lbar$. For
-$\gamma=(3.5\,\fbar\sqrt{\eps\lbar}/(c\hat\kappa))^{2/3}$ with a guess $\hat\kappa>0$, the first term is at most
+where $t_0\le\lceil\max\{A^\bullet,(A^\bullet/\gamma)^{3/2}\}\rceil$ and $A^\bullet$ is as in \cref{app:precise} with this $\ell_{\max}$. For
+$\gamma=(3.5\,\fbar\sqrt{\eps\ell_{\max}}/(c\hat\kappa))^{2/3}$ with a guess $\hat\kappa>0$, the first term is at most
 \begin{equation}\label{eq:one-run}
-3.5\,c^{1/3}\fbar^{2/3}(\eps\lbar)^{1/3}\Big(\frac{2\hat\kappa^{1/3}}{\kappa}+\frac1{\hat\kappa^{2/3}}\Big)T^{2/3}.
+3.5\,c^{1/3}\fbar^{2/3}(\eps\ell_{\max})^{1/3}\Big(\frac{2\hat\kappa^{1/3}}{\kappa}+\frac1{\hat\kappa^{2/3}}\Big)T^{2/3}.
 \end{equation}
 \end{theorem}
-\noindent The policy does not depend on $T$, only on $N$, $K$ and $J$, which enter $\lbar$ logarithmically. With a fixed guess the dependence on the slope is $\kappa^{-1}$.
+\noindent The policy does not depend on $T$, only on $T_{\max}$, $K$ and $J$, which enter $\ell_{\max}$ logarithmically. With a fixed guess the dependence on the slope is $\kappa^{-1}$.
 With a guess within a factor $x\ge1$ of $\kappa$ on either side, \eqref{eq:one-run} is at most $\frac13(2x^{-1/3}+x^{2/3})$ times its value at $\hat\kappa=\kappa$. This is $1.4$ at $x=5$
 and $1.9$ at $x=10$. The burn-in is not covered by this factor: $(A^\bullet/\gamma)^{3/2}$ is linear in $c\hat\kappa$, so before the leading term dominates a high guess can have the larger bound.
 The scale $\gamma_H$ of \cref{prop:gammaH}, with $\hat\kappa$ for $\kappa$, is also fixed in advance, so the first
 display covers it.
 
 \noindent\emph{Proof.} \emph{Safety.} The weights are predictable and satisfy $w_t\le\min_v\pi_t(v)$, since $\pi_t\equiv1$ while $\tau_t=0$. \Cref{thm:safety} applies to
-all rounds $t\ge1$. \emph{Regret.} Here $K\ge2$, since $K\ge\sqrt N>1$, and $2^{-J}\le N^{-1/2}$. Let $\mathcal G$ be the event of the paragraph on weight one after \cref{lem:cert}, of
-probability at least $1-1/N$. It covers all $t\le N$ at once. Steps 1 to 3 of the proof of \cref{thm:upper} use the horizon only through this event, and the scale only through
-$Q_t\ge\min\{t,\gamma t^{2/3}\}$ and $q_t\le\gamma t^{-1/3}$, up to the block shift. They therefore hold for every $T\le N$ and this $\gamma$, where outside $\mathcal G$ the shortfall is at most $T\le N$. The grid term is
-$\fbar T/K\le\fbar T/\sqrt N\le\fbar\sqrt T$. Step 5 gives the bound on $t_0$ with $\gamma$ in place of $\gamma^\star$.
+all rounds $t\ge1$. \emph{Regret.} Here $K\ge2$, since $K\ge\sqrt{T_{\max}}>1$, and $2^{-J}\le T_{\max}^{-1/2}$. Let $\mathcal G$ be the event of the paragraph on weight one after \cref{lem:cert}, of
+probability at least $1-1/T_{\max}$. It covers all $t\le T_{\max}$ at once. Steps 1 to 3 of the proof of \cref{thm:upper} use the horizon only through this event, and the scale only through
+$Q_t\ge\min\{t,\gamma t^{2/3}\}$ and $q_t\le\gamma t^{-1/3}$, up to the block shift. They therefore hold for every $T\le T_{\max}$ and this $\gamma$, where outside $\mathcal G$ the shortfall is at most $T\le T_{\max}$. The grid term is
+$\fbar T/K\le\fbar T/\sqrt{T_{\max}}\le\fbar\sqrt T$. Step 5 gives the bound on $t_0$ with $\gamma$ in place of $\gamma^\star$.
 \emph{Guess.} By the proof of \cref{cor:kappa}, with $x=\hat\kappa/\kappa$ the first term is $\frac13(2x^{1/3}+x^{-2/3})$ times
-$(2^{1/3}+2^{-2/3})(10.5)^{2/3}(1.5)^{1/3}c^{1/3}(\fbar/\kappa)^{2/3}(\eps\lbar)^{1/3}T^{2/3}$. The numerical factor is below $10.4$, a third of it is below $3.5$, and
+$(2^{1/3}+2^{-2/3})(10.5)^{2/3}(1.5)^{1/3}c^{1/3}(\fbar/\kappa)^{2/3}(\eps\ell_{\max})^{1/3}T^{2/3}$. The numerical factor is below $10.4$, a third of it is below $3.5$, and
 $\kappa^{-2/3}(2x^{1/3}+x^{-2/3})=2\hat\kappa^{1/3}/\kappa+\hat\kappa^{-2/3}$. For the ratio, $h(x)=2x^{1/3}+x^{-2/3}$ decreases on $(0,1]$ and increases on $[1,\infty)$, and with
 $y=x^{1/3}\ge1$ we have $h(1/x)-h(x)=(y-1)^3(y+1)/y^2\ge0$. \qed
-
-\emph{Step 5: burn-in.} $g_t\le\kappa\rho/2$ as soon as
-$7\sqrt{\eps\lbar/Q_t}\le\kappa\rho/4$ and $13\lbar/Q_t\le\kappa\rho/4$, i.e.\ as soon
-as $Q_t\ge A^\bullet$. Since $Q_t\ge\min\{t,\gamma t^{2/3}\}$, this holds for
-$t\ge\max\{A^\bullet,(A^\bullet/\gamma)^{3/2}\}$. \qed
 
 \subsection{Proof of \cref{thm:full}, upper bound}
 \label{app:full-upper}
@@ -675,7 +713,7 @@ $\lceil A^\bullet\rceil+2+(\fbar/\kappa)(14\,(\eps\lbar T)^{1/2}+13\lbar(1+\ln T
 are no audit costs. \qed
 
 \subsection{One batch before deployment: statement and proof}
-\begin{proposition}[Offline calibration and explore-then-commit \status{proved here}]\label{prop:offline}
+\begin{proposition}[Offline calibration and explore-then-commit]\label{prop:offline}
 Under \cref{as:iid,as:density,as:margin}, $K\ge2/\rho$, and \emph{known} $T$ and $\kappa$, let
 $n^\star=\lceil(3.5\,\fbar\,(\eps\lbar)^{1/2}\,T/(c\kappa))^{2/3}\rceil$ and assume $A^\bullet\le n^\star\le T$. Buying $n^\star$ labels once,
 certifying with the e-process of \AC and fixing the threshold is $\delta$-safe, with regret at most
@@ -758,7 +796,7 @@ $(3.5\sqrt3\sqrt{\lbar/\ell})^{2/3}\approx7.5$ in $\gamma$. The plug-in bet of
 \subsection{Audit-scale and margin statements}
 \label{app:tuning-statements}
 
-\begin{proposition}[Mean-growth audit scale \status{(a) proved here, (b) heuristic}]\label{prop:gammaH}
+\begin{proposition}[Mean-growth audit scale]\label{prop:gammaH}
 Let $\ell=\log(1/\delta)$ (fixed-sequence) or $\log(K/\delta)$ (union) and
 $\gamma_H:=\big(\sqrt{\ell\eps/3}/(c\kappa)\big)^{2/3}=\gamma^\star\big(3.5\fbar\sqrt3\sqrt{\lbar/\ell}\big)^{-2/3}$.
 \textbf{(a)} \AC and \ACtwo at $\gamma_H$ are $\delta$-safe, and with the union
@@ -824,7 +862,7 @@ coverage scale), block length $B$
   \STATE set $H_j,K_j,J_j,\delta_j,\lbar_j$ by \eqref{eq:epoch}, and $W(\cdot)\gets1$, $S_j(\cdot)\gets0$ on $\mathcal G_j$
   \STATE $\gamma_j\gets\big(4.5\,\fbar\sqrt{\eps\lbar_j}/(c\hat\kappa_j)\big)^{2/3}$
   \FOR{$t=1,\dots,H_j$}
-    \STATE run lines 3 to 8 of \cref{alg:ac} at threshold $\tau$ and audit rate $q_t=\min\{1,\gamma_jt^{-1/3}\}$, with weight
+    \STATE run lines 4 to 7 of \cref{alg:ac} at threshold $\tau$ and audit rate $q_t=\min\{1,\gamma_jt^{-1/3}\}$, with weight
     $w_t=q_t$ also while $\tau=0$, and update $W$ and $S_j$
     \IF{$B$ divides $t$ or $t=H_j$}
       \STATE $\tau\gets\max\big(\{\tau\}\cup\{\tau'\in\mathcal G_j:W(\tau')\ge K_j/\delta_j\}\big)$
@@ -837,7 +875,7 @@ coverage scale), block length $B$
 \end{algorithmic}
 \end{algorithm}
 
-\begin{theorem}[Upper bound without $T$ or $\kappa$ \status{proved here}]\label{thm:adaptive}\label{thm:main-upper}
+\begin{theorem}[Upper bound without $T$ or $\kappa$]\label{thm:adaptive}\label{thm:main-upper}
 Under \cref{as:iid}, \cref{alg:restart} satisfies $\P(\exists t\ge1:\Phi(\tau_t)>0)\le\delta$. Assume also
 \cref{as:density,as:margin}, $\delta\le\frac12$ and $\kappa\le\fbar$. The last is no restriction because \cref{as:margin} stays
 true for a smaller $\kappa$. Then there is a number $T_0$, which depends only on $\eps$, $\delta$, $c$, $\fbar$, $\kappa$ and $\rho$, such that, for every
@@ -990,7 +1028,7 @@ $C_{2/3}\le1.811$ and $C_{1/2}\le2.614$. The constants of the theorem are $12.63
 $7.73\cdot2^{-1/3}\cdot1.811\le12$, $4.09\cdot1.811\le8$ and $17\cdot2.614\le45$. Since $H_m\le T+1$, there are
 at most $m+1\le\log_2(T+1)$ epochs. \qed
 
-\begin{proposition}[Unknown horizon, known $\kappa$ \status{proved here}]\label{prop:restart}
+\begin{proposition}[Unknown horizon, known $\kappa$]\label{prop:restart}
 Run \cref{alg:restart} with $\hat\kappa_j=\kappa\le\fbar$ in every epoch. It is $\delta$-safe over all rounds under
 \cref{as:iid}. Under \cref{as:iid,as:density,as:margin} and $\delta\le\frac12$,
 $\Reg_T\le22\,c^{1/3}(\fbar/\kappa)^{2/3}(\eps\lbar_m)^{1/3}T^{2/3}+R_T$ for every $T\ge1$, where now

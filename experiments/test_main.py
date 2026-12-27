@@ -726,7 +726,7 @@ class PosthocTests(unittest.TestCase):
         tex=(Path(__file__).resolve().parents[1]/'results'/'macros_studies.tex').read_text(encoding='utf-8')
         vals=RR.after_values();new,done=RR.render(tex,vals)
         self.assertEqual((new,sorted(done)),(tex,sorted(vals)))
-        self.assertEqual({k[:2] for k in vals},{'Ph','Fr','Fw','Wr','Pf','Lp','Ap','Lh','Gs','Rr','Lk','Pl','Pe','Ps','Px','Mp','Bt','Cp'})
+        self.assertEqual({k[:2] for k in vals},{'Ph','Fr','Fw','Wr','Pf','Lp','Ap','Lh','Gs','Rr','Lk','Pl','Pe','Ps','Px','Mp','Bt','Cp','Dp','Pk'})
         # what the appendix says in words about the batches without a pilot
         pf=PF.R2.read_json(Path(PF.OUT)/'summary.json')
         self.assertEqual(sorted(pf['fixed_misses']['fs']),['13','14','15','16'])

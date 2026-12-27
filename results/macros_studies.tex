@@ -1263,3 +1263,38 @@
 \newcommand{\CpBpacDearB}{14} % same, T = 3e5
 \newcommand{\CpBpacDearC}{17} % same, T = 1e6
 \newcommand{\CpBpacDearD}{17} % same, T = 3e6
+% Best batch with labels from deferred rounds over full feedback, seven pairs of pool and budget (after the runs)
+\newcommand{\DpBestALo}{1.3} % deferred batch over full feedback, each side with its cheapest test, T = 1e5: smallest of the seven pairs
+\newcommand{\DpBestAHi}{2.3} % same, largest
+\newcommand{\DpUALo}{1.9} % deferred batch over full feedback, same e-process and union on both sides, T = 1e5: smallest of the seven pairs
+\newcommand{\DpUAHi}{2.9} % same, largest
+\newcommand{\DpBelowA}{6} % cells of the 17 where the best bought batch costs less than full feedback, cheapest tests, T = 1e5, all at c = .1
+\newcommand{\DpBestBLo}{1.5} % deferred batch over full feedback, each side with its cheapest test, T = 3e5: smallest of the seven pairs
+\newcommand{\DpBestBHi}{3.3} % same, largest
+\newcommand{\DpUBLo}{2.5} % deferred batch over full feedback, same e-process and union on both sides, T = 3e5: smallest of the seven pairs
+\newcommand{\DpUBHi}{4.3} % same, largest
+\newcommand{\DpBelowB}{1} % cells of the 17 where the best bought batch costs less than full feedback, cheapest tests, T = 3e5, all at c = .1
+\newcommand{\DpBestCLo}{2.0} % deferred batch over full feedback, each side with its cheapest test, T = 1e6: smallest of the seven pairs
+\newcommand{\DpBestCHi}{4.4} % same, largest
+\newcommand{\DpUCLo}{3.7} % deferred batch over full feedback, same e-process and union on both sides, T = 1e6: smallest of the seven pairs
+\newcommand{\DpUCHi}{6.4} % same, largest
+\newcommand{\DpBelowC}{1} % cells of the 17 where the best bought batch costs less than full feedback, cheapest tests, T = 1e6, all at c = .1
+\newcommand{\DpBestDLo}{2.6} % deferred batch over full feedback, each side with its cheapest test, T = 3e6: smallest of the seven pairs
+\newcommand{\DpBestDHi}{5.3} % same, largest
+\newcommand{\DpUDLo}{5.0} % deferred batch over full feedback, same e-process and union on both sides, T = 3e6: smallest of the seven pairs
+\newcommand{\DpUDHi}{8.5} % same, largest
+\newcommand{\DpBelowD}{0} % cells of the 17 where the best bought batch costs less than full feedback, cheapest tests, T = 3e6, all at c = .1
+\newcommand{\DpUnsafe}{15} % largest count of unsafe streams of these batches, of the streams that measure the cost
+% PLAN with kinks that do not match the population
+\newcommand{\PkHeld}{4} % predictions that held
+\newcommand{\PkPredictions}{4} % predictions in the contract
+\newcommand{\PkOffBad}{0} % streams, over all cells whose risk is not in the set, that used an unsafe threshold by T = 1e8
+\newcommand{\PkOffStreams}{1{,}800} % number of these streams
+\newcommand{\PkOffMax}{0} % largest count in one of these cells and families, of 100
+\newcommand{\PkOnBad}{0} % same as PkOffBad for the cells with linear risk, which is in the set
+\newcommand{\PkOnStreams}{3{,}000} % number of these streams
+\newcommand{\PkTrackLo}{1.1} % linear risk, xi > 0, T = 1e8: cost over that of the cheaper of Link(xi) and alg:ac, smallest
+\newcommand{\PkTrackHi}{1.7} % same, largest
+\newcommand{\PkChangeLo}{0.91} % all 48 cells, T = 1e8: cost over that with kinks at multiples of .1, smallest
+\newcommand{\PkChangeHi}{1.14} % same, largest
+\newcommand{\PkMissHi}{0.15} % largest distance in points of risk between a population with a bump and the set, rounded up

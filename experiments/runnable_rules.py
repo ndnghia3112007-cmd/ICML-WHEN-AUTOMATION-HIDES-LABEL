@@ -347,7 +347,7 @@ def summarise(out):
     return dict(kappa=kappa, cells=cells, predictions=plain(predictions(cells)), verdict=plain(verdict(cells)))
 
 
-ROWS = [("fixed", "Batch of 5{,}000 labels"), ("run_U", r"\cref{alg:ac}, pilot"), ("run_F", r"Same, FS"),
+ROWS = [("fixed", "Batch of 4{,}800 labels"), ("run_U", r"\cref{alg:ac}, pilot"), ("run_F", r"Same, FS"),
         ("start_U", r"Batch first, then \cref{alg:ac}"), ("start_F", "Same, FS"), ("bpac", "B-PAC schedule"),
         ("nh2", r"Batch of $n_H(.2)$ labels"), ("nhp", r"Batch of $n_H$ labels, pilot")]
 POOL_NAME = {**GS.POOL_NAME, 11: r"Banking77/TF-IDF, 4\%", 12: r"Banking77/BGE, 4\%", 13: r"CLINC150/TF-IDF, 4\%",
@@ -371,7 +371,7 @@ def tables(s, folder):
         AP.R2_write(os.path.join(folder, name + ".tex"), rows)
     AP.R2_write(os.path.join(folder, "rr_body.tex"), [" & ".join([label] + [f"{min(v):.1f} to {max(v):.1f}" for v in (
         spans(s, MAIN, m, "best", T) for T in T_GRID)]) + r"\\" for m, label in (
-        ("fixed", "Batch of 5{,}000 labels"), ("run_U", "One run, paid pilot, union"), ("start_F", "Batch first, then a run, FS"))])
+        ("fixed", "Batch of 4{,}800 labels"), ("run_U", "One run, paid pilot, union"), ("start_F", "Batch first, then a run, FS"))])
     for name, T in (("rr_cells_short", T_GRID[0]), ("rr_cells_long", T_GRID[-1])):
         rows, prev = [], None
         for j, c in CELLS:

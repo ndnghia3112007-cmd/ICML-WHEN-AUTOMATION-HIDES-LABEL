@@ -1,6 +1,7 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
+Automation hides the slack of the automated region. In the worst case under a linear margin, learning it safely costs order $T^{2/3}$, against $\sqrt T$ with free labels. In \S\ref{sec:link}, the power of $T$ falls only if free labels above a threshold fix the slack below it, and a guarantee that relies on this can fail with it.
 
-On the convex sets of \S\ref{sec:link}, the worst-case cost of threshold rules has a smaller power than $T^{2/3}$ only with a link with $\xi=0$, and safety then rests on it. We assume an i.i.d.\ stream with correct and immediate reviews. Certificates are never withdrawn, so a shift goes unnoticed. The rates need A3. Our bounds match in the exponents of $T$, and of $\kappa$ if it is known, not in constants. The certificates concern
-population risk, not subgroups or realized errors. If reviewers flip
-each binary label independently with probability $5\%$, at $\eps\le5\%$ \cref{alg:ac} almost never automates (probability at most $\delta$). If they only miss errors, safety can fail (\cref{app:noise}).
+\emph{Scope.} We assume an i.i.d.\ stream, a known score distribution (\cref{rem:F} allows an estimate), correct and immediate reviews, and A3 for the rates. Certificates are never withdrawn, so a shift goes unnoticed, and they concern
+population risk, not subgroups or realized errors. Our bounds match in exponents, not in constants, and say little below $10^7$ rounds. If reviewers flip
+each binary label with probability $5\%$, at $\eps\le5\%$ \cref{alg:ac} almost never automates. If they only miss errors, safety can fail (\cref{app:noise}).

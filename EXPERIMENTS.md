@@ -23,9 +23,10 @@ are not in this folder. Appendix C of the paper states their content. Failed pre
 | Links that hold or fail (C.11) | `link_control.py` | `link_control.py run --procs 16` | 20 min (16) | 5 of 6 |
 | The computed policy Plan (C.12) | `plan_policy.py` | `plan_policy.py run --procs 27` | 21 min (27) | 6 of 6 |
 | Sets that miss by a little (C.12) | `plan_small.py` | `plan_small.py run --procs 26` | 14 min (26) | 2 of 3 |
+| Sets with other kinks (C.12) | `plan_knots.py` | `plan_knots.py run --procs 24` | 50 min (24) | 4 of 4 |
 
 Prefix every command with `python experiments/`. `check` instead of `run` compares the stored summary, tables and numbers with the stored records. For
-`link_control.py`, `plan_policy.py` and `plan_small.py`, `pack` and then `summary` rebuild the stored files after a run. `plan_policy.py limits` adds the cost of the
+`link_control.py`, `plan_policy.py`, `plan_small.py` and `plan_knots.py`, `pack` and then `summary` rebuild the stored files after a run. `plan_policy.py limits` adds the cost of the
 sets with bounded safe limits, which was computed after the run.
 
 ## What the failed predictions said
@@ -54,6 +55,7 @@ These numbers were not planned. The paper marks them as exploratory or says that
 - `plan_policy.py`: the growth of the cost of the policy and its ratio to the cost of the set. One check was added to the policy after the run: a
   threshold counts as safe for every member only if weak duality confirms it.
 - `plan_small.py`: the counts of bought labels.
+- `price_pairs.py`: the best batch when its labels come from deferred rounds (Figure 4, right), from the records of `label_price.py` and `hard_pools.py`.
 - Five exploratory analyses after E2 and E3: `posthoc_e2e3.py`, `matched_reference.py`, `full_weight.py`, `weight_rule.py` and `pilot_free.py`. The first and the last read
   stored records and run nothing.
 - `explore/` in the folders of E2 and E3, and the numbers listed under `exploratory` in their `paper_macros.json`.

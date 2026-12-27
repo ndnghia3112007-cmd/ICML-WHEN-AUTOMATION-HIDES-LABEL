@@ -1,0 +1,56 @@
+% Figure 4: what hidden labels cost. The points come from the stored summaries and are rewritten by experiments/price_pairs.py.
+% BEGIN data (experiments/price_pairs.py)
+\def\priceBuyOne{(0,-0.008) (1,0.118) (2,0.269) (3,0.372)}
+\def\priceBuyOneCi{0/-0.027/0.01,1/0.099/0.136,2/0.249/0.289,3/0.354/0.389}
+\def\priceBuyTwo{(0,0.007) (1,0.151) (2,0.275) (3,0.345)}
+\def\priceBuyTwoCi{0/-0.01/0.024,1/0.131/0.171,2/0.256/0.293,3/0.322/0.366}
+\def\priceBuyThree{(0,-0.013) (1,0.123) (2,0.236) (3,0.353)}
+\def\priceBuyThreeCi{0/-0.036/0.008,1/0.102/0.142,2/0.213/0.258,3/0.335/0.372}
+\def\priceBuyFive{(0,-0.042) (1,0.086) (2,0.214) (3,0.325)}
+\def\priceBuyFiveCi{0/-0.06/-0.023,1/0.07/0.101,2/0.196/0.231,3/0.306/0.344}
+\def\priceBuySix{(0,-0.148) (1,0.029) (2,0.229) (3,0.353)}
+\def\priceBuySixCi{0/-0.174/-0.122,1/0.009/0.048,2/0.208/0.25,3/0.335/0.371}
+\def\priceBuySeven{(0,-0.469) (1,-0.34) (2,-0.078) (3,0.11)}
+\def\priceBuySevenCi{0/-0.482/-0.456,1/-0.363/-0.316,2/-0.1/-0.057,3/0.09/0.131}
+\def\priceBuyEight{(0,-0.09) (1,0.067) (2,0.202) (3,0.31)}
+\def\priceBuyEightCi{0/-0.109/-0.071,1/0.054/0.08,2/0.187/0.219,3/0.289/0.329}
+\def\priceDeferOne{(0,0.32) (1,0.445) (2,0.602) (3,0.722)}
+\def\priceDeferOneCi{0/0.301/0.338,1/0.424/0.466,2/0.581/0.621,3/0.701/0.743}
+\def\priceDeferTwo{(0,0.37) (1,0.52) (2,0.642) (3,0.711)}
+\def\priceDeferTwoCi{0/0.352/0.387,1/0.498/0.54,2/0.622/0.661,3/0.692/0.73}
+\def\priceDeferThree{(0,0.324) (1,0.485) (2,0.606) (3,0.701)}
+\def\priceDeferThreeCi{0/0.303/0.345,1/0.464/0.506,2/0.583/0.628,3/0.678/0.723}
+\def\priceDeferFive{(0,0.309) (1,0.423) (2,0.554) (3,0.676)}
+\def\priceDeferFiveCi{0/0.291/0.327,1/0.403/0.442,2/0.537/0.571,3/0.656/0.696}
+\def\priceDeferSix{(0,0.253) (1,0.354) (2,0.541) (3,0.674)}
+\def\priceDeferSixCi{0/0.183/0.334,1/0.334/0.373,2/0.522/0.561,3/0.655/0.693}
+\def\priceDeferSeven{(0,0.119) (1,0.171) (2,0.293) (3,0.414)}
+\def\priceDeferSevenCi{0/0.09/0.154,1/0.13/0.23,2/0.275/0.313,3/0.391/0.435}
+\def\priceDeferEight{(0,0.235) (1,0.374) (2,0.492) (3,0.601)}
+\def\priceDeferEightCi{0/0.216/0.254,1/0.355/0.393,2/0.473/0.51,3/0.584/0.618}
+% END data
+\begin{tikzpicture}[font=\scriptsize,x=9.8mm,y=17mm]
+\newcommand{\pricepanel}[2]{% #1: Buy or Defer, #2: title
+  \node[anchor=west,inner sep=0pt] at (-.25,.9) {\emph{#2}};
+  \foreach \y/\l in {-.523/{.3},0/1,.301/2,.602/4} {
+    \draw[black!12] (-.2,\y)--(3.2,\y);
+    \node[anchor=east,inner sep=1.5pt] at (-.2,\y) {$\l$};}
+  \draw[black!70,line width=.6pt] (-.2,0)--(3.2,0);
+  \draw[black!60] (-.2,-.6)--(3.2,-.6);
+  \foreach \x/\l in {0/{10^5},1/{3{\cdot}10^5},2/{10^6},3/{3{\cdot}10^6}} {
+    \draw[black!60] (\x,-.6)--(\x,-.625); \node[anchor=north,inner sep=2pt] at (\x,-.625) {$\l$};}
+  \foreach \p/\c/\s in {One/cIn/solid,Two/cIn/solid,Three/cIn/solid,Five/cIn/solid,Six/cMon/dashed,Seven/cMon/dashed,Eight/cMon/dashed} {
+    \edef\pts{\csname price#1\p\endcsname}\edef\cis{\csname price#1\p Ci\endcsname}
+    \expandafter\draw\expandafter[\s,\c,line width=.7pt] plot[mark=*,mark size=.8pt,mark options={solid}] coordinates {\pts};
+    \foreach \x/\a/\b in \cis {\draw[\c,line width=.7pt] (\x,\a)--(\x,\b);}}
+}
+\begin{scope}
+\pricepanel{Buy}{Labels bought at $c=.1$}
+\node[cMon!80!black,anchor=west,inner sep=1pt] at (1.12,-.42) {TicketRouter, $3\%$};
+\end{scope}
+\begin{scope}[xshift=41mm]
+\pricepanel{Defer}{Labels from deferred rounds}
+\draw[cIn,line width=.7pt] (.95,-.26)--(1.35,-.26); \node[anchor=west,inner sep=2pt] at (1.35,-.26) {real pools};
+\draw[cMon,dashed,line width=.7pt] (.95,-.42)--(1.35,-.42); \node[anchor=west,inner sep=2pt] at (1.35,-.42) {simulated};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+1 34 A 0 3 125
+2 34 A 0 2 8
+3 34 C 0 3 125
+4 34 B 0 3 125
+solver status 4 highs True 135
+solver status 4 highs-ds False 135
+5 34 C 0 4 125
+6 34 A 0 4 125
+7 34 B 0 2 8
+solver status 4 highs True 91
+solver status 4 highs-ds False 91
+8 34 A 0 3 8
+9 34 B 0 4 125
+10 34 C 0 3 8
+11 34 B 0 3 8
+solver status 4 highs True 128
+solver status 4 highs-ds False 128
+solver status 4 highs True 135
+solver status 4 highs-ds False 135
+12 34 C 0 2 125
+13 34 A 0 2 125
+14 34 B 2 3 8
+15 34 A 0 4 8
+16 34 B 0 2 125
+17 34 C 0 2 8
+18 34 A 0 5 8
+19 34 A 0 1 8
+20 34 C 0 1 8
+21 34 A 0 1 125
+22 34 C 0 4 8
+23 34 B 0 1 8
+24 34 A 3 5 8
+25 34 B 0 1 125
+26 34 C 0 5 8
+27 34 A 3 4 8
+28 34 C 0 1 125
+29 34 B 0 5 8
+30 34 C 3 5 8
+31 34 B 0 4 8
+solver status 4 highs True 138
+solver status 4 highs-ds False 138
+32 34 C 3 4 8
+33 34 B 3 5 8
+34 34 B 3 4 8
+
+real	29m31.775s
+user	0m0.713s
+sys	0m0.224s

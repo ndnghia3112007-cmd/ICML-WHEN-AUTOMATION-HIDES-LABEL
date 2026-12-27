@@ -111,9 +111,11 @@ The authors take responsibility for the content of the paper.
 \section*{Impact Statement}
 Selective automation decides which customer requests, moderation flags or financial
 actions receive human attention. A guarantee that silently fails, as the policy that
-trusts a wrong link did in \cref{fig:link}, can shift errors onto people who are never told. Our
+trusts a wrong link did in \cref{fig:link}, can shift errors onto people who are never told. The kind of
+reviewer error matters too: symmetric mistakes mostly stop automation, but reviewers who only miss errors can
+break the guarantee without a signal (\cref{app:noise}). Our
 results argue for budgeting audits explicitly and reporting them. A population-level
-selective-risk guarantee does not protect subgroups, and an aggregate $\eps$ can hide
+selective-risk guarantee does not protect subgroups (\cref{app:limits}), and an aggregate $\eps$ can hide
 concentrated harm. Group-conditional certificates (one e-process per group) are a
 direct extension we have not evaluated.
 

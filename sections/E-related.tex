@@ -86,7 +86,7 @@ on inverse-propensity increments and selects by fixed-sequence testing. Our IPW 
 same two tools. Their
 risk is the loss averaged over all queries, relative to the expensive model, while $\Phi$ sets a
 budget on the average loss inside the automated region, relative to the true label. They recommend a warm-up
-and then a constant exploration rate. \citet{vishwakarma2024taming}
+and then a constant exploration rate, which can cost order $T$ under our prices (\cref{cor:fixed}). \citet{vishwakarma2024taming}
 control the false positive rate of an out-of-distribution detector with an inverse-propensity
 estimate and a confidence sequence that is uniform over a grid of thresholds. Their
 probability of a label on the automated side is a constant. That is enough for safety, but with a price per label it costs at least
@@ -126,7 +126,7 @@ fixed-confidence best-arm identification~\citep{kaufmann2016complexity}.
 
 \paragraph{Moduli of continuity.} \citet{donoho1991geometrizing} show that the minimax rate of estimating or testing a linear functional over a convex set from $n$ samples is, up to constants, its modulus of
 continuity in Hellinger distance at $n^{-1/2}$, and \citet{donoho1994statistical} shows, for Gaussian noise, that affine estimators are near-optimal. The slack is such a functional, and the test in \cref{app:modulus} follows this route. We add two things. The learner chooses
-where to buy labels, which adds the maximum over $N$ in \eqref{eq:J} and the balance in \eqref{eq:price}. And a certificate for one threshold changes which labels are free for the next, while every
+where to buy labels, which adds the maximum over $n$ in \eqref{eq:J} and the balance in \eqref{eq:price}. And a certificate for one threshold changes which labels are free for the next, while every
 threshold used on the way has to be safe. The decision-estimation coefficient~\citep{foster2021statistical} plays a similar role for the regret of general interactive problems, without a safety constraint.
 
 \paragraph{Constrained partial monitoring.} The balance of fees and coverage resembles the
@@ -134,7 +134,7 @@ $\Theta(T^{2/3})$ rate of hard partial-monitoring
 games~\citep{bartok2014partial,lattimore2020bandit}. Label-efficient prediction gives the
 same exponent once the number of queries, a fixed budget in \citet{cesabianchi2005label},
 is balanced against regret, and bandits with paid observations give it with a price per
-label~\citep{seldin2014prediction,tucker2023bandits}.
+label~\citep{seldin2014prediction,tucker2023bandits}. In safe linear bandits it appears as an upper bound~\citep{amani2019safe}.
 This is an analogy, not a reduction: without a safety constraint, $\tau=1$ has zero regret.
 
 \paragraph{Limited and one-sided feedback.} Which action reveals the label differs across
@@ -151,7 +151,9 @@ selective-risk target of order $\sqrt T$ against an adversary.
 where the label is seen only if it falls in the set, and target coverage.
 \citet{reveillard2026minimizing} minimise expert calls and \citet{montreuil2026online}
 study online learning-to-defer with bandit feedback, without a risk budget on automated
-decisions. \citet{deng2026fraud} authorise automation in fraud
+decisions. Learning to defer with labels only for reviewed items and no constraint on risk has worst-case regret of order $\sqrt T$ in one
+protocol~\citep{saketos2026defer} and $T^{2/3}$ in another~\citep{lykouris2024learning}, so the feedback alone does not fix the rate.
+\citet{deng2026fraud} authorise automation in fraud
 operations by randomised audits, with no minimax analysis.
 Conformal Selective Acting~\citep{khosravi2026csa} also handles sparse verification, in its
 Appendix E, with inverse-propensity increments and a propensity bounded away from zero. Other

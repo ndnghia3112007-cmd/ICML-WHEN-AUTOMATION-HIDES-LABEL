@@ -17,12 +17,16 @@ threshold $\tau_t\in[0,1]$, an audit probability $q_t$ and an exploration probab
 then observes $V_t$. If $V_t>\tau_t$, the item is \emph{deferred} and a person reveals $L_t$. If
 $V_t\le\tau_t$, the item is deferred anyway with probability $p_t$ (an \emph{exploratory
 deferral}). Otherwise it is \emph{automated}, and with probability $q_t$ it is \emph{audited} at
-cost $c>0$ so that $L_t$ is observed. Without an audit, $L_t$ is never observed. All coins are
+cost $c>0$ so that $L_t$ is observed. Without an audit, $L_t$ is never observed. An audit checks an item but leaves it
+automated, and $c$ is its price in units of one item of coverage. So $c<1$ if checking an output takes less work than
+handling the item. All coins are
 independent of $(V_t,L_t)$ given the past, so the automated items have the selective risk of
 $\{V\le\tau_t\}$. Write $O_t$ for the indicator that $L_t$ is observed. Its known probability, or
-\emph{propensity}, is $\pi_t(v)=1-(1-p_t)(1-q_t)\1\{v\le\tau_t\}$. Labels bought before
-deployment count as audits. Deferral labels are free, immediate and correct (\cref{app:noise}
-tests noisy ones).
+\emph{propensity}, is
+\[
+\pi_t(v)=1-(1-p_t)(1-q_t)\1\{v\le\tau_t\}.
+\]
+Labels bought before deployment count as audits, and the learner may choose them by score. We assume free, immediate and correct deferral labels (noisy ones: \cref{app:noise}).
 
 \paragraph{Risk, safety and the target.} The \emph{excess loss mass} compares the loss of the
 accepted region with the loss that the budget $\eps$ allows,
@@ -31,10 +35,13 @@ accepted region with the loss that the budget $\eps$ allows,
 \end{equation}
 With coverage $F(\tau)=\P(V\le\tau)>0$, the selective risk is
 $R(\tau)=\E[L\mid V\le\tau]=\eps+\Phi(\tau)/F(\tau)$, so $R(\tau)\le\eps$ if and only if
-$\Phi(\tau)\le0$. We call such a $\tau$ \emph{safe}. The threshold $\tau=0$ denotes full deferral, with $F(0)=\Phi(0)=0$. The target is the
-largest safe coverage, $C^\star=\sup\{F(\tau):\Phi(\tau)\le0\}$, and
-$\tau^\star=\sup\{\tau\in[0,1]:\Phi(\tau)\le0\}$. Under A2, $\tau^\star$ is safe and
-$C^\star=F(\tau^\star)$. We call $\tau^\star$ the \emph{safe limit}.
+$\Phi(\tau)\le0$. We call such a $\tau$ \emph{safe}. The threshold $\tau=0$ denotes full deferral. It accepts no item, even one with $V=0$, so $\1\{v\le0\}$ is read as $0$, $\pi_t\equiv1$ and $F(0)=\Phi(0)=0$. The targets are the
+largest safe coverage and the \emph{safe limit},
+\[
+C^\star=\sup\{F(\tau):\Phi(\tau)\le0\},\ \
+\tau^\star=\sup\{\tau:\Phi(\tau)\le0\},
+\]
+over $\tau\in[0,1]$. Under A2, $\tau^\star$ is safe and $C^\star=F(\tau^\star)$.
 
 \begin{definition}[$\delta$-safe learner and automation regret]\label{def:regret}
 A learner is \emph{$\delta$-safe} if $\P(\exists t\le T:\Phi(\tau_t)>0)\le\delta$ on every instance that satisfies A1 below.
@@ -44,7 +51,7 @@ Its automation regret over horizon $T$ is
 &+c\,\E[\#\text{audits}]+\E[\#\text{explor.\ deferrals}].
 \end{align*}
 \end{definition}
-\noindent Here $(x)_+=\max\{x,0\}$.
+\noindent Here $(x)_+=\max\{x,0\}$. Safety is about the population: at every round, the average loss of \emph{new} items from the eligible region stays within $\eps$. It does not limit the realized share of errors among the items automated so far, or the risk of a subgroup. Regret charges lost coverage and labels, not the harm above the safe limit, so it compares safe learners only.
 
 \begin{assumption}[i.i.d.\ stream, bounded loss]\label{as:iid}
 $(V_t,L_t)$ are i.i.d., $L_t\in[0,1]$, and $\eps\in(0,\tfrac12]$.
@@ -59,5 +66,5 @@ $\Phi(\tau)\le-\kappa(\tau^\star-\tau)$ for all $\tau\in[\tau^\star-\rho,\tau^\s
 \end{assumption}
 \noindent A3 is a one-sided local inequality: just below the safe limit, excess loss mass
 becomes negative at least linearly. It requires neither a derivative nor monotone conditional
-risk, and a fitted slope on a finite pool does not verify it. Safety needs only A1 and holds for
+risk, and a fitted slope on a finite pool does not verify it. \Cref{alg:ac} is safe under A1 alone, for
 any fixed score (\cref{rem:score}).

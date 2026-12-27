@@ -7,20 +7,20 @@ and everything else is what one needs to build it and to check its numbers. No G
 The person's answer reveals a label. An automated case reveals nothing, unless the system pays for an audit. How much does it cost to find
 the best threshold that keeps the error rate of the automated cases below a budget, at every time?
 
-**Where to read what** (`main.pdf`, 63 pages; the body is pages 1 to 8)
+**Where to read what** (`main.pdf`, 66 pages; the body is pages 1 to 8)
 
 | Part | Pages | Content |
 |---|---|---|
 | Sections 1 to 3 | 1 to 3 | Problem, related work, setting |
-| Section 4 | 3 to 5 | Lower bounds: hidden labels cost order T^(2/3), full feedback order T^(1/2) |
-| Section 5 | 5 to 6 | When knowledge about the risk removes this price, and when it cannot |
+| Section 4 | 3 to 4 | Lower bounds: hidden labels cost order T^(2/3), full feedback order T^(1/2) |
+| Section 5 | 4 to 6 | When knowledge about the risk removes this price, and when it cannot |
 | Section 6 | 6 to 7 | Algorithm 1 (Audit-and-Climb), its safety and its upper bound |
 | Section 7 | 7 to 8 | Experiments |
 | Section 8 | 8 | Discussion and limitations |
 | Appendix A | from 13 | Proofs of safety and of the upper bounds |
-| Appendix B | from 26 | Proofs of the lower bounds and of section 5 |
+| Appendix B | from 27 | Proofs of the lower bounds and of section 5 |
 | Appendix C | from 47 | Experimental details and additional results |
-| Appendices D, E | from 59 | Score choice, noisy labels, extended related work |
+| Appendices D, E | from 63 | Score choice, noisy labels, what the guarantee leaves out, extended related work |
 
 ## Contents
 
@@ -48,7 +48,7 @@ pip install -r requirements.txt                               # numpy 2.4.6, sci
 python experiments/verify_inputs.py                           # the six data files, seconds
 python experiments/validate_results.py                        # every stored record, 10 s
 python -m unittest discover -s experiments -p "test_*.py"     # unit tests, about 4 minutes
-python experiments/main_table.py check                        # Table 1 against the stored summaries
+python experiments/main_table.py check                        # Table 2 against the stored summaries
 ```
 
 `python experiments/<script>.py check` recomputes the summary, tables and numbers of one study from its stored records.
@@ -60,20 +60,23 @@ We used Python 3.14.4 on Linux x86-64. Times are from a laptop with 28 logical C
 |---|---|---|
 | Figure 1 | `fig1_slack.py` | none, computed from the simulator |
 | Figure 3 | `fig3_link.py` | `link-control-20261223`, `plan-policy-20261224` |
-| Figure 4 | `plan_example.py` | `plan-example-20261224` |
-| Table 1 | `main_table.py` | `label-price-20261222`, `hard-pools-20261223`, `runnable-rules-20261223`, `guess-slope-20261223`, `proved-scale-20261224`, `adaptive-policy-20261223` |
-| Tables 2, 3 and 16 | written by hand | none |
-| Table 4 (C.4) | `run_e2.py`, `e2_report.py` | `e2-batchrule-20261210` |
+| Figure 4 | `price_pairs.py` | `price-pairs-20261227`, from the records of `label-price-20261222` and `hard-pools-20261223` |
+| Figure 5 (B.10) | `plan_example.py` | `plan-example-20261224` |
+| Table 2 | `main_table.py` | `label-price-20261222`, `hard-pools-20261223`, `runnable-rules-20261223`, `guess-slope-20261223`, `proved-scale-20261224`, `adaptive-policy-20261223` |
+| Tables 1, 3, 4, 5 and 22 | written by hand | none |
+| Table 6 (C) | written by hand, with counts from every study | all folders below |
+| Table 7 (C.4) | `run_e2.py`, `e2_report.py` | `e2-batchrule-20261210` |
 | Appendix C.5 | `run_e3.py`, `e3_report.py` | `e3-horizon-20261212` |
-| Table 5 (C.7) | `label_price.py`, `hard_pools.py` | `label-price-20261222`, `hard-pools-20261223` |
-| Table 6 (C.3, C.8) | `adaptive_policy.py` | `adaptive-policy-20261223` |
-| Tables 7 and 8 (C.9) | `guess_slope.py`, `proved_scale.py` | `guess-slope-20261223`, `proved-scale-20261224` |
-| Table 9 (C.10) | `cost_parts.py` | `cost-parts-20261225`, from the records of `runnable-rules-20261223` |
-| Table 10 (C.10) | `matched_pilot.py` | `matched-pilot-20261224` |
-| Table 11 (C.10) | `bet_and_start.py` | `bet-start-20261225` |
-| Table 12 (C.10) | `runnable_rules.py` | `runnable-rules-20261223` |
-| Table 13 (C.11) | `link_control.py` | `link-control-20261223` |
-| Tables 14 and 15 (C.12) | `plan_policy.py`, `plan_small.py` | `plan-policy-20261224`, `plan-small-20261224` |
+| Table 8 (C.7) | `label_price.py`, `hard_pools.py` | `label-price-20261222`, `hard-pools-20261223` |
+| Tables 9 (C.7) and 13 (C.10) | `price_pairs.py` | the stored summaries of the studies in Table 2 |
+| Table 10 (C.3, C.8) | `adaptive_policy.py` | `adaptive-policy-20261223` |
+| Tables 11 and 12 (C.9) | `guess_slope.py`, `proved_scale.py` | `guess-slope-20261223`, `proved-scale-20261224` |
+| Table 14 (C.10) | `cost_parts.py` | `cost-parts-20261225`, from the records of `runnable-rules-20261223` |
+| Table 15 (C.10) | `matched_pilot.py` | `matched-pilot-20261224` |
+| Table 16 (C.10) | `bet_and_start.py` | `bet-start-20261225` |
+| Table 17 (C.10) | `runnable_rules.py` | `runnable-rules-20261223` |
+| Table 18 (C.11) | `link_control.py` | `link-control-20261223` |
+| Tables 19, 20 and 21 (C.12) | `plan_policy.py`, `plan_small.py`, `plan_knots.py` | `plan-policy-20261224`, `plan-small-20261224`, `plan-knots-20261227` |
 | Appendix D.2 | `run_experiments.py` | `noise.json`, `noise2.json` |
 
 The appendix sends the reader to the supplement in several places. These are the files:

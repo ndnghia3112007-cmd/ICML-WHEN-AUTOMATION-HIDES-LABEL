@@ -1,6 +1,6 @@
-\section{Score Choice and Noisy Labels}
+\section{Score Choice, Noisy Labels and Other Risks}
 \label{app:extensions}
-This appendix covers the choice of the score and noisy deferral labels.
+This appendix covers the choice of the score, noisy deferral labels and what the guarantee does not limit.
 
 \subsection{Choosing the score}
 \begin{remark}[$F$ need not be known for safety]\label{rem:F}
@@ -42,3 +42,12 @@ stream automates anything in any of the three pools, so the cost is the full saf
 $\eta+(1-2\eta)\,\P(L=1\mid V)\ge\eps$. While every item is deferred, no threshold has observed slack, the processes of all thresholds are supermartingales, and by the proofs of \cref{thm:safety,thm:fs} the learner ever leaves full deferral with probability at most $\delta$. When errors are only
 missed, \AC-FS at $\gamma^\star$ was unsafe in $\nzUnsacfsmissEZ$, $\nzUnsacfsmissAZZ$ and
 $\nzUnsacfsmissBZZ$ of $3\cdot\nzStreams$ streams at $\eta=5$, $10$ and $20\%$. The supplement has the records.
+
+\subsection{What safety at every round limits}
+\label{app:limits}
+Three examples at $\eps=5\%$ separate the risk that we control from related ones.
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
+\item \emph{Average over the run.} One learner uses a region of risk $5\%$ in every round. Another uses a region of risk $2\%$ in the first half of the run and one of risk $8\%$, with the same coverage, in the second. Both have the same expected share of errors among all automated items. The first is safe throughout, and the second is unsafe in half of its rounds. A limit on the average over the run cannot tell them apart.
+\item \emph{Realized errors.} In a region of risk $4\%$, which is safe, $100$ automated items contain more than five errors with probability $.21$. The guarantee concerns the mean over new items, not this count.
+\item \emph{Subgroups.} If half of the automated items come from a group with risk $1\%$ and half from one with risk $9\%$, the region has risk $5\%$ and is safe. A guarantee for each group needs a certificate for each group, with its own labels.
+\end{itemize}
