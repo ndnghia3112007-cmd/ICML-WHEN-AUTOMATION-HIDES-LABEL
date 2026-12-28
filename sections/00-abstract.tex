@@ -5,11 +5,10 @@ ask what this adds to the cost of keeping the automated region within a risk bud
 every round. On i.i.d.\ streams with a linear margin, the minimax cost in audits, exploratory
 deferrals and lost coverage grows as $T^{2/3}$ over $T$ decisions, up to logarithms, against
 $\sqrt T$ if labels are free. The cause is the \emph{slack}, the unused
-budget, which deferrals do not show. Prior knowledge lowers it only through
-a \emph{link}: to reach $\sqrt T$ over a convex set of non-decreasing risk curves, threshold rules need
-the labels above a threshold to fix the slack below it up to a proportional error,
-which suffices up to logarithms. In simulations ($T=10^8$), a rule that trusts a line is cheaper if risk is
-linear, but breaks the budget in every run if easy items are one to three points riskier.
+budget, which deferrals do not show. If the risk curve lies in a known convex set of non-decreasing ones, threshold rules reach $\sqrt T$ only
+through a \emph{link}: the labels above a threshold must fix the slack below it up to a proportional error,
+which suffices up to logarithms. In simulations ($T=10^8$), trusting a line is cheaper than buying labels if risk is
+linear, but breaks the budget in every run if the easiest items are one to three points riskier.
 On real and simulated pools, hidden labels raise the cost at $T=10^6$ in all $\LhUnionCClear$
-settings with the same test and $\LhBestCClear$ with each side's cheapest.
+settings with the same test and in $\LhBestCClear$ with the cheapest tests.
 \end{abstract}

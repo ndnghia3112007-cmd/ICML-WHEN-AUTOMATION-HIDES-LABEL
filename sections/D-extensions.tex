@@ -43,6 +43,8 @@ $\eta+(1-2\eta)\,\P(L=1\mid V)\ge\eps$. While every item is deferred, no thresho
 missed, \AC-FS at $\gamma^\star$ was unsafe in $\nzUnsacfsmissEZ$, $\nzUnsacfsmissAZZ$ and
 $\nzUnsacfsmissBZZ$ of $3\cdot\nzStreams$ streams at $\eta=5$, $10$ and $20\%$. The supplement has the records.
 
+\paragraph{Late reviews.} We assume that a label arrives before the next round. If it arrives later, \AC can handle the rounds in order and wait at the first round whose audit or deferral label is still missing. The audit rate and the threshold of a round then depend on fewer past labels, but still only on the past, so each $W_s(\tau)$ is an e-process as before. A certificate that is found late is covered by the event in the proof of \cref{thm:safety}, which concerns all $s$ at once. So safety holds, even if the delay depends on the label, and the learner only climbs later. Safety is what can fail first if labels are used as soon as they arrive. If errors take longer to confirm than correct cases, the early labels show too little risk, as with reviewers who miss errors.
+
 \subsection{What safety at every round limits}
 \label{app:limits}
 Three examples at $\eps=5\%$ separate the risk that we control from related ones.

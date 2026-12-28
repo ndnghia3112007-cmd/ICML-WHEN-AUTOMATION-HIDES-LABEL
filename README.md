@@ -7,20 +7,20 @@ and everything else is what one needs to build it and to check its numbers. No G
 The person's answer reveals a label. An automated case reveals nothing, unless the system pays for an audit. How much does it cost to find
 the best threshold that keeps the error rate of the automated cases below a budget, at every time?
 
-**Where to read what** (`main.pdf`, 66 pages; the body is pages 1 to 8)
+**Where to read what** (`main.pdf`, 67 pages; the body is pages 1 to 8)
 
 | Part | Pages | Content |
 |---|---|---|
 | Sections 1 to 3 | 1 to 3 | Problem, related work, setting |
 | Section 4 | 3 to 4 | Lower bounds: hidden labels cost order T^(2/3), full feedback order T^(1/2) |
-| Section 5 | 4 to 6 | When knowledge about the risk removes this price, and when it cannot |
+| Section 5 | 5 to 6 | When knowledge about the risk removes this price, and when it cannot |
 | Section 6 | 6 to 7 | Algorithm 1 (Audit-and-Climb), its safety and its upper bound |
 | Section 7 | 7 to 8 | Experiments |
 | Section 8 | 8 | Discussion and limitations |
 | Appendix A | from 13 | Proofs of safety and of the upper bounds |
 | Appendix B | from 27 | Proofs of the lower bounds and of section 5 |
-| Appendix C | from 47 | Experimental details and additional results |
-| Appendices D, E | from 63 | Score choice, noisy labels, what the guarantee leaves out, extended related work |
+| Appendix C | from 48 | Experimental details and additional results |
+| Appendices D, E | from 64 | Score choice, noisy labels, what the guarantee leaves out, extended related work |
 
 ## Contents
 

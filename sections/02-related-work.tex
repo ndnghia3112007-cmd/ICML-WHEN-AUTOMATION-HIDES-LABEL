@@ -1,7 +1,7 @@
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{5pt}
-\caption{What each result requires and shows, up to constants and logarithms. The first row charges audits, which end the automation of their item. The others charge audits, exploratory deferrals, lost coverage and labels bought in advance. More conditions: \cref{tab:scope}.}
+\caption{What each result requires and shows, up to constants and logarithms. The first row charges audits, which end the automation of their item. The others charge audits, exploratory deferrals, lost coverage and labels bought in advance, and $\ceff=\min\{c,1\}$ for an audit price $c$. More conditions: \cref{tab:scope}.}
 \label{tab:map}
 \begin{tabular}{@{}lllll@{}}
 \toprule
@@ -21,26 +21,28 @@ Result & What must hold & For which populations & Rules covered & Worst-case cos
 \label{sec:related}
 \paragraph{The closest result.} \citet{gibbs2026selective} also threshold a confidence score and see an
 error only when they audit the item. They limit the expected number of missed errors, as a share
-of all expected errors, over the whole run. On i.i.d.\ data the excess share or the loss of
-efficiency per round is, in the worst case, at least of order $T^{-1/3}$, and they attain this rate
+of all expected errors, over the run. On i.i.d.\ data the excess share or the loss of
+efficiency per round is, in the worst case, at least of order $T^{-1/3}$, and they attain it
 up to logarithms. Their hard pair, like ours, changes only the most confident items, so the
-exponent for hidden labels is shared. \Cref{tab:map} shows what differs. Neither lower bound implies the other: they limit an expectation over the run, we a probability at
-every round (\cref{app:related}).
+exponent is shared. We add three things (\cref{tab:map}): a limit at all rounds at once with probability $1-\delta$, audited items that stay automated, and how the price depends on $\eps$, the margin, the audit price and prior knowledge.
+Neither lower bound follows directly from the other: theirs limits an expected share of all errors, ours a share of automated items with high probability (\cref{app:related}).
 
 \paragraph{Where the exponent comes from.} Buying $n$ labels at price $c$ and then losing
-$a/\sqrt n$ in every round costs $cn+aT/\sqrt n$, at best of order $c^{1/3}(aT)^{2/3}$.
+$h/\sqrt n$ per round costs ${cn+hT/\sqrt n}$, at best of order $c^{1/3}(hT)^{2/3}$.
 \citet{tucker2023bandits} size a batch of paid rewards in this way, and the exponent also appears in
 bandits with paid observations~\citep{seldin2014prediction}, label-efficient
-prediction~\citep{cesabianchi2005label} and hard partial-monitoring games~\citep{bartok2014partial}. But only a
-lower bound (\cref{thm:lower}) rules out a better policy.
+prediction~\citep{cesabianchi2005label} and hard partial-monitoring games~\citep{bartok2014partial}. Only a
+lower bound (\cref{thm:lower}) rules out better.
 
 \paragraph{Other work.} Most risk control certifies a threshold on a labelled
 sample~\citep{geifman2017selective,bates2021rcps,angelopoulos2024crc,angelopoulos2021ltt} or sees the
-loss every round~\citep{gibbs2021aci,feldman2023risk}. \citet{vishwakarma2024taming} and
-B-PAC~\citep{yu2026bpac} certify one, as we do, when labels are certain on one side of it and random on
+loss every round~\citep{gibbs2021aci,feldman2023risk}. Confidence sequences and betting e-processes stay valid at
+all rounds~\citep{howard2021timeuniform,waudbysmith2024betting}, also if a policy separate from the prediction chooses the
+labels~\citep{xu2024active}. \citet{vishwakarma2024taming} and
+B-PAC~\citep{yu2026bpac} certify a threshold, as we do, when labels are certain on one side of it and random on
 the other. Neither prices a label or proves a lower bound. Safe
 exploration~\citep{sui2015safe} also keeps a constraint while it learns, but observes the points
 where it acts. With selective labels~\citep{lakkaraju2017selective,kilbertus2020fair} an outcome is
 seen only for cases that a decision let through, and apple tasting has regret of order $\sqrt T$ on finite
 classes~\citep{helmbold2000apple,raman2024apple}. Here the cost is
-that of learning how much of its budget a safe threshold uses.
+that of learning the slack of a safe threshold.

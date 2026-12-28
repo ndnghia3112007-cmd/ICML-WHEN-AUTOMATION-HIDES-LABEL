@@ -16,8 +16,8 @@ with density at most $\fbar$, which we keep in those statements.
 threshold $\tau_t\in[0,1]$, an audit probability $q_t$ and an exploration probability $p_t$, and
 then observes $V_t$. If $V_t>\tau_t$, the item is \emph{deferred} and a person reveals $L_t$. If
 $V_t\le\tau_t$, the item is deferred anyway with probability $p_t$ (an \emph{exploratory
-deferral}). Otherwise it is \emph{automated}, and with probability $q_t$ it is \emph{audited} at
-cost $c>0$ so that $L_t$ is observed. Without an audit, $L_t$ is never observed. An audit checks an item but leaves it
+deferral}). Otherwise it is \emph{automated}, and $L_t$ is observed only if the item is \emph{audited}, with probability $q_t$ and at
+cost $c>0$. An audit checks an item but leaves it
 automated, and $c$ is its price in units of one item of coverage. So $c<1$ if checking an output takes less work than
 handling the item. All coins are
 independent of $(V_t,L_t)$ given the past, so the automated items have the selective risk of
@@ -65,6 +65,6 @@ There are $\kappa>0$ and $\rho\in(0,\tau^\star)$ with
 $\Phi(\tau)\le-\kappa(\tau^\star-\tau)$ for all $\tau\in[\tau^\star-\rho,\tau^\star]$.
 \end{assumption}
 \noindent A3 is a one-sided local inequality: just below the safe limit, excess loss mass
-becomes negative at least linearly. It requires neither a derivative nor monotone conditional
+becomes negative at least linearly. It requires neither a derivative nor monotone
 risk, and a fitted slope on a finite pool does not verify it. \Cref{alg:ac} is safe under A1 alone, for
 any fixed score (\cref{rem:score}).

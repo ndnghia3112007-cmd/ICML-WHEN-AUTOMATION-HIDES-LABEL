@@ -56,8 +56,7 @@ lie in a convex set of non-decreasing risk curves, the best worst-case cost of t
 set, up to logarithms, by how much slack a member can have while its labels look like those of a member with none
 (\cref{thm:main-link}). This measure is of order $\sqrt T$ exactly when the free labels above a threshold
 fix the slack below it up to a proportional error, a property that we call a \emph{link}
-(\cref{thm:body-link}). Smoothness and monotonicity give no link. A learner that trusts a link
-can pay less when it holds, and can break the budget when it fails (\cref{fig:link}).
+(\cref{thm:body-link}). Smoothness and monotonicity give none.
 \item \textbf{A rule that trusts no link (\S\ref{sec:buying}).} One run of audits at a rate that falls
 like $t^{-1/3}$ is safe on every i.i.d.\ stream and attains the exponent of $T$ without knowing the slope of the
 margin, as a wrong guess changes only the constant (\cref{thm:body-upper}). The schedule is new, the certificate is not.
@@ -66,5 +65,4 @@ batch costs $\LhUnionCLo$ to $\LhUnionCHi$ times as much at $T=10^6$ as a learne
 label with the same union-bound test, and $\LhBestCLo$ to $\LhBestCHi$ times with each side's cheapest test. A ratio below one
 occurs only when a bought label costs a tenth of a deferral. If the horizon is known, one batch is mostly cheaper than audits.
 \end{enumerate}
-So prior knowledge helps only by tying hidden labels to visible ones, and the
-guarantee is only as good as the tie.
+So over a convex set, threshold rules need a link for $\sqrt T$, and the guarantee is only as good as the link (\cref{fig:link}).

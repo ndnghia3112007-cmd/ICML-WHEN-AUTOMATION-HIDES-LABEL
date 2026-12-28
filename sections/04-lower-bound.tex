@@ -49,7 +49,7 @@ $\1\{V\le\tau_t\}$ and $\E[a_t(V)]$ for $F(\tau_t)$. It also holds if safety is 
 automated, not eligible, items (\cref{app:precise}).
 
 \begin{theorem}[Lower bound]\label{thm:lower}
-Let $\eps\in(0,\frac12]$, $\kappa\in[\eps/2,1-\eps]$, $c>0$, $\delta\in(0,\frac14)$,
+Let $\eps\in(0,\frac12]$, $\kappa\in{[\eps/2,1-\eps]}$, $c>0$, $\delta\in(0,\frac14)$,
 $\ceff=\min\{c,1\}$, $\ell_\delta=\log\frac1{4\delta}$ and
 $T\ge12\ceff\kappa\ell_\delta/\eps^2$. There are two instances
 satisfying \cref{as:iid,as:density,as:margin} with $\fbar=1$, $\rho=\eps/(16\kappa)$
@@ -76,18 +76,18 @@ costs at least one item of safe coverage on the better population.
 
 \emph{(ii) Not telling them apart is also costly.} By \eqref{eq:key}, a rule that is safe on the worse population also loses
 $\Delta/(2\kappa)$ of safe coverage on the better one in every round. A $\delta$-safe learner leaves these rules with probability at
-most $\delta$ on the worse population. To leave them with probability $1/2$ on the better one takes order
-$\eps\ell_\delta/\Delta^2$ informative labels in expectation (data processing). With fewer, the loss lasts all $T$ rounds with probability at least $1/2$. We count labels only until the first rule that is unsafe on the worse population, since \eqref{eq:key} holds only for safe rules.
+most $\delta$ on the worse population. To leave them with probability $\frac12$ on the better one takes order
+$\eps\ell_\delta/\Delta^2$ informative labels in expectation (data processing). With fewer, the loss lasts all $T$ rounds with probability at least $\frac12$. We count labels only until the first rule that is unsafe on the worse population, since \eqref{eq:key} holds only for safe rules.
 
 \emph{(iii) Balance.} Up to constants, the regret on the better population is at least
 $\min\{\ceff\eps\ell_\delta/\Delta^2,\,T\Delta/\kappa\}$. The choice
 $\Delta\asymp(\ceff\eps\kappa\ell_\delta/T)^{1/3}$ gives the stated rate.
 
-\paragraph{What is new in the proof.} The hard pair, the balance and data processing are known tools (\cref{app:related}). Two steps are new. \emph{The price of a free label.} In \citet{gibbs2026selective} every label takes its item out of automation. Here a rule may defer easy items for their labels and accept harder ones instead. \Cref{eq:key} shows that a safe rule cannot win back the lost coverage this way. \emph{From safety to a test.} Regret does not charge the harm of an unsafe rule. Only safety excludes it, up to probability $\delta$ over the whole run, so step (ii) can use the standard bound for tests at level $\delta$. A limit on expected errors gives no such test.
+\paragraph{What is new in the proof.} The hard pair, the balance and data processing are known tools (\cref{app:related}). Two steps are new. \emph{The price of a free label.} In \citet{gibbs2026selective} every label takes its item out of automation. Here a rule may defer easy items for their labels and accept harder ones instead, but by \eqref{eq:key} a safe rule cannot win back the coverage. \emph{From safety to a test.} Regret does not charge the harm of an unsafe rule. Only safety excludes it, up to probability $\delta$ over the run, so step (ii) can use the bound for tests at level $\delta$, which a limit on expected errors does not allow.
 
-The order stays $T^{2/3}$ if only the average of $\Phi$ over the run has to be at most zero, up to a small tolerance (\cref{thm:average}).
+The order stays $T^{2/3}$ if only the run average of $\Phi$ has to stay below a small multiple of $T^{-1/3}$, and falls if this tolerance is a larger power of $T$ (\cref{thm:average}). If every automated score has to be safe on its own, slack cannot be spent on harder items. With a linear margin on a non-decreasing $r$, the order is then $T^{2/3}$ even if every label is free (\cref{prop:score}).
 
-\paragraph{If no label were hidden.} Suppose now that every round also reveals its loss for free, and that nothing else changes. The upper bound uses the e-process of \cref{sec:certificates}, with $K$ candidate thresholds and $J$ bet sizes
+\paragraph{If no label were hidden.} Suppose now that every round also reveals its loss for free, and that nothing else changes. The upper bound uses the e-process of \cref{sec:certificates}, which bets against ``$\tau$ is unsafe'' for $K$ thresholds $\tau$, with $J$ bet sizes
 $2^{-1},\dots,2^{-J}$. Let $\lbar=\log(2KJT^2/\delta)$. Upper bounds take $T\ge2$, $\delta\le1/2$ and
 $2^{-J}\le T^{-1/2}$.
 
@@ -98,8 +98,8 @@ A1 to A3,
 \Reg_T\le\tfrac{14\fbar}{\kappa}\sqrt{\eps\lbar T}+\tfrac{\fbar T}K+\tfrac{13\fbar\lbar}\kappa(1+\ln T)+A^\bullet+3,
 \]
 where $A^\bullet=\max\{784\eps\lbar/(\kappa\rho)^2,\allowbreak\,52\lbar/(\kappa\rho)\}$. Conversely, for $\eps,\kappa,\delta$ as in \cref{thm:lower} and
-$T\ge\max\{3\ell_\delta/(2\eps),\allowbreak\,\eps\ell_\delta/(10\kappa^2c^2)\}$ there are two instances with A1 to A3, and $\fbar$ and $\rho$ as there, such that
-every $\delta$-safe learner, even one buying labels, has $\Reg_T\ge\frac1{14}\sqrt{\eps\ell_\delta T}/\kappa$ on one.
+$T$ at least $3\ell_\delta/(2\eps)$ and $\eps\ell_\delta/(10\kappa^2c^2)$, two instances with A1 to A3 ($\fbar,\rho$ as there) make
+every $\delta$-safe learner, even one buying labels, have $\Reg_T\ge\frac1{14}\sqrt{\eps\ell_\delta T}/\kappa$ on one of them.
 \end{theorem}
 
 \begin{corollary}[Separation]\label{cor:sep}
@@ -115,7 +115,7 @@ if every label is free. The upper bounds hold up to terms of smaller order, for 
 
 \section{When Prior Knowledge Lowers the Price}
 \label{sec:link}
-\Cref{thm:lower} asks for safety on every population. A learner may know more, for example that risk is close to a line in the score, so that deferral labels help to predict the slack. How much is such knowledge worth?
+\Cref{thm:lower} asks for safety on every population. A learner may know more, say that risk is close to a line in the score, so that deferral labels help predict the slack. How much is such knowledge worth?
 
 \begin{assumption}[known convex set]\label{as:set}
 The population lies in a known set $\mathcal P$, convex and closed in $L^2$, of populations with $V$ uniform, binary losses and non-decreasing risk $r_P$ with values in $[b,1-b]$, $b>0$. Every member has slack at least $m>0$ at a known $\tau_0>0$ and none at $\tau=1$.
@@ -126,16 +126,16 @@ The population lies in a known set $\mathcal P$, convex and closed in $L^2$, of 
 \begin{equation}\label{eq:J}
 T\!\int_\tau^1\!(r_P-r_{P'})^2+\max_n\int_0^\tau\!n\,(r_P-r_{P'})^2\ \le\ 1 .
 \end{equation}
-Here $n(v)\in[0,T]$ is the density of bought labels at score $v$, and $\int n\le B$. Let $\Omega_T(B)$ be the largest slack $-\Phi_P(\tau)$ that a member can have at any $\tau$ while some $P'$ that satisfies \eqref{eq:J} has none. A safe learner may have to give up about this much coverage in every round, because it cannot rule out $P'$, for which $\tau$ is already the limit. The \emph{cost} of $\mathcal P$ adds the label fees:
+Here $n(v)\in[0,T]$ is the density of bought labels at score $v$, and $\int n\le B$. Let $\Omega_T(B)$ be the largest slack $-\Phi_P(\tau)$ that a member can have at any $\tau$ where some $P'$ that satisfies \eqref{eq:J} has none. This is a modulus of continuity~\citep{donoho1991geometrizing}, except that the learner chooses where to buy labels. A safe learner may have to give up about this much coverage in every round, as it cannot rule out $P'$, whose limit is at most $\tau$. The \emph{cost} of $\mathcal P$ adds the label fees:
 \begin{equation}\label{eq:price}
 \mathcal R_{\mathcal P}(T)=\inf_{B\ge0}\big\{\ceff B+T\,\Omega_T(B)\big\}.
 \end{equation}
 
-\paragraph{Example: risk close to a line.} Let $\mathcal P$ hold all risks within $\xi$ of some line that meet \cref{as:set}, with every safe limit at most $d<1$. At $\xi=0$ the difference $r_P-r_{P'}$ is linear, and \eqref{eq:J} keeps it of order $T^{-1/2}$ on both sides of $\tau$. So $\Omega_T(0)$ is of order $T^{-1/2}$, and the cost is of order $\sqrt T$ without a bought label. At $\xi>0$ a pair can also differ by $\xi$ below $\tau$ only, which $B$ bought labels detect if $\xi$ is above order $B^{-1/2}$. So $\Omega_T(B)$ is of order $T^{-1/2}+\min\{\xi,B^{-1/2}\}$, and \eqref{eq:price} gives
+\paragraph{Example: risk close to a line.} Let $\mathcal P$ hold all risks within $\xi$ of some line that meet \cref{as:set}, with every safe limit at most $d<1$. At $\xi=0$ the difference $r_P-r_{P'}$ is linear, and \eqref{eq:J} keeps it of order $T^{-1/2}$ on both sides of $\tau$. So $\Omega_T(0)$ is of order $T^{-1/2}$, and the cost is of order $\sqrt T$ without a bought label. At $\xi>0$ a pair can also differ by $\xi$ below $\tau$ only, which $B$ bought labels detect if $\xi$ is above order $B^{-1/2}$. So $\Omega_T(B)$ is of order ${T^{-1/2}+\min\{\xi,B^{-1/2}\}}$, and \eqref{eq:price} gives
 \[
 \mathcal R_{\mathcal P}(T)\ \text{ of order }\ \min\{T^{2/3},\ \sqrt T+\xi T\},
 \]
-uniformly in $\xi$ for large $T$, if some exact line with positive slope meets all constraints strictly (\cref{cor:modulus}(iv)). An error $\xi$ of order $T^{-1/3}$, which is $1\%$ at $T=10^6$, thus removes the gain. Without $d$ even exact lines cost order $T^{2/3}$, since automating everything gives no free label.
+uniformly in $\xi$ for large $T$, if some exact line with positive slope meets all constraints strictly (\cref{cor:modulus}(iv)). An error $\xi$ of order $T^{-1/3}$ ($1\%$ at $T=10^6$) removes the gain. Without $d$ even exact lines cost order $T^{2/3}$ (\cref{thm:main-link}(b)).
 
 \begin{theorem}[The cost of a set]\label{thm:main-link}
 Let \cref{as:set} hold, $T\ge2$, $c>0$ and $\delta\in(0,\frac14)$.
@@ -152,7 +152,7 @@ where the infimum is over threshold learners that are $\delta$-safe on $\mathcal
 \end{theorem}
 \noindent\emph{Why.} For the lower bound, take a pair that nearly attains $\Omega_T(B)$ and shrink it, as convexity allows, until the labels cannot tell its members apart. On the member with slack, a safe learner that pays for at most about $B$ labels, in fees or in coverage, then forgoes this slack in every round with probability at least $\frac12$. For the upper bound, a minimax theorem turns the hardest pair for $\tau$ into one weighted sum of labels that tests all pairs at once. Whether other rules can beat exponents strictly between $\frac12$ and $\frac23$ is open in general.
 
-\paragraph{A policy that can be computed.} If $\mathcal P$ is a polytope (finitely many linear inequalities on finitely many coefficients), linear programs do this. They find the hardest pair, and the dual solution says where to buy labels and how to weight them (\cref{fig:plan}). \textsc{Plan} runs these tests in epochs of growing length. If $\tau$ is unsafe, its weighted sum minus a cutoff has a non-negative mean in every epoch, whatever past data chose the plan. So bets on it, as in \cref{sec:certificates}, form one e-process over all epochs. \textsc{Plan} is $\delta$-safe on $\mathcal P$ and attains the upper bound of \cref{thm:main-link} up to logarithms and constants, for horizons up to a cap set by its grid and its number of bets (\cref{thm:plan}).
+\paragraph{A policy that can be computed.} If $\mathcal P$ is a polytope (finitely many linear inequalities on finitely many coefficients), linear programs find the hardest pair, and the dual solution says where to buy labels and how to weight them (\cref{fig:plan}). \textsc{Plan} runs these tests in epochs of growing length. If $\tau$ is unsafe, its weighted sum minus a cutoff has a non-negative mean in every epoch, whatever past data chose the plan. So bets on it, as in \cref{sec:certificates}, form one e-process over all epochs. \textsc{Plan} is $\delta$-safe on $\mathcal P$ and attains the upper bound of \cref{thm:main-link} up to logarithms and constants, for horizons up to a cap set by its grid and number of bets (\cref{thm:plan}).
 
 \paragraph{Links.} A learner at or below $\tau$ sees all labels above $\tau$ for free. A \emph{link} says that they fix the slack at $\tau$ up to an error: for some $\beta\in(0,1]$ and $M,\xi\ge0$,
 \begin{equation}\label{eq:link}
@@ -169,7 +169,7 @@ $0<\tau^\star<1$ and risk not constant on $[0,\tau^\star]$, $\Reg_T\ge C_PT^{2/3
 \end{theorem}
 \noindent\emph{Why a link is needed.} Let $P$ have slack $x$ at $\tau$, the safe limit of $P'$, let $D^2$ be the integral in \eqref{eq:link}, and buy $B$ labels. If $P$ is moved towards $P'$ until their distance is $(TD^2+B)^{-1/2}$ times the old one, the labels cannot tell them apart, and slack $x(TD^2+B)^{-1/2}$ is left. A cost of order $\sqrt T$ allows only $B$ and $T$ times this slack of order $\sqrt T$. So $x$ is at most of order $(D^2+T^{-1/2})^{1/2}$, which tends to $D$. The proof of (b) adds a small bump at easy items, which no free label shows.
 
-\paragraph{Which links exist.} The bound in (a) improves on $T^{2/3}$ if $\beta>\frac23$ and $\xi$ is below order $T^{-1/3}$ (converse: \cref{prop:sharp-link}). Smooth risks have none with $\xi=0$. Logistic risk in a known non-decreasing function of the score, with bounded coefficients, gives $\beta=1$ and $\xi=0$ if this function is not constant above all safe limits. That set is not convex, but allows regret $\tilde O(\sqrt T)$ (\cref{thm:link}(b), \cref{prop:link-examples}). Analytic risks give all exponents between $\frac12$ and $\frac23$ (\cref{cor:modulus}(v)).
+\paragraph{Which links exist.} The bound in (a) improves on $T^{2/3}$ if $\beta>\frac23$ and $\xi$ is below order $T^{-1/3}$ (converse: \cref{prop:sharp-link}). Smooth risks have none with $\xi=0$. Logistic risk in a known non-decreasing function of the score, with bounded coefficients, gives $\beta=1$ and $\xi=0$ if this function is not constant above all safe limits. That set is not convex, but allows regret $\tilde O(\sqrt T)$ (\cref{thm:link}(b), \cref{prop:link-examples}). Analytic risks give all exponents between $\frac12$ and $\frac23$ (\cref{cor:modulus}(v)). On some non-convex sets, regret of order $\log T$ is possible although \eqref{eq:link} fails with $\xi=0$ (\cref{app:modulus}).
 
 \begin{figure}[t]
 \centering
@@ -179,6 +179,6 @@ $0<\tau^\star<1$ and risk not constant on $[0,\tau^\star]$, $\Reg_T\ge C_PT^{2/3
 \end{figure}
 
 \paragraph{Trusting a line.} \textsc{Link}$(\xi)$ is an explicit policy for risks within $\xi$ of a line. It buys no label, weights the free ones so that, if risk is a line, they estimate the hidden excess loss, and leaves room for an error $\xi$. For $\xi$ below order $T^{-1/3}$ it attains the cost of the example up to logarithms (\cref{prop:explicit}). \Cref{fig:link} runs it on three synthetic families, outside the range of its bound (\cref{app:link-control,app:plan-run}).
-If risk is linear, \cref{alg:ac}, which is given only the slope $\kappa$ of A3, costs $\LkGainALo$ to $\LkGainAHi$ times as much as \textsc{Link}$(0)$ at $T=10^5$ and $\LkGainDLo$ to $\LkGainDHi$ times at $10^8$ ($\LkCheapDLo$ to $\LkCheapDHi$ times at $c=.3$). For larger $\xi$ it soon costs more than \cref{alg:ac}. \textsc{Plan}, also given $\kappa$, buys labels where the link leaves a gap. For the five $\xi$ shown, with sets of risks that bend at multiples of $.1$, it costs $\PlTrackLo$ to $\PlTrackHi$ times as much as the cheaper of the two at $10^8$, and beats \cref{alg:ac} only at $\xi=0$.
+If risk is linear, \cref{alg:ac}, which is given only the slope $\kappa$ of A3, costs $\LkGainALo$ to $\LkGainAHi$ times as much as \textsc{Link}$(0)$ at $T=10^5$ and $\LkGainDLo$ to $\LkGainDHi$ times at $10^8$ ($\LkCheapDLo$ to $\LkCheapDHi$ times at $c=.3$). For larger $\xi$, \textsc{Link}$(\xi)$ soon costs more than \cref{alg:ac}. \textsc{Plan}, also given $\kappa$, buys labels where the link leaves a gap. For the five $\xi$ shown, with sets of risks that bend at multiples of $.1$, it costs $\PlTrackLo$ to $\PlTrackHi$ times as much as the cheaper of the two at $10^8$, and beats \cref{alg:ac} only at $\xi=0$.
 
-If the risk of the easiest $30\%$ rises up to three points above the line, \textsc{Link}$(0)$ has used an unsafe threshold by $T=10^7$ in all $\LkStreams$ streams, \textsc{Plan} with $\xi=0$ in $\PlBadC$ of $\PlStreams$, and \cref{alg:ac} in none. At $10^8$, \textsc{Link}$(0)$ is $\PlOverThreeLo$ to $\PlOverThreeHi$ points above the budget on average, and its cost gives no warning. With $\xi=.001$, ten times too small, \textsc{Plan} failed in $\PxOneThree$ of $\PxStreams$ by $10^8$, all in one family. With larger sets that bend elsewhere than the population (two or three points riskier), missing it by up to $\PkMissHi$ points, it stayed safe in all $\PkOffStreams$.
+Now let risk rise above the line, by three points at the easiest item and less up to rank $.3$. By $T=10^7$, \textsc{Link}$(0)$ has used an unsafe threshold in all $\LkStreams$ streams ($\LkBadTwoC$ for two points, $\LkBadOneC$ for one), \textsc{Plan} with $\xi=0$ in $\PlBadC$ of $\PlStreams$, and \cref{alg:ac} in none. At $10^8$, \textsc{Link}$(0)$ is $\PlOverThreeLo$ to $\PlOverThreeHi$ points above the budget on average, and its cost gives no warning. With $\xi=.001$, ten times too small for this rise, \textsc{Plan} failed in $\PxOneThree$ of $\PxStreams$ by $10^8$, all in one family. With larger sets that bend elsewhere and miss the two- and three-point rises by up to $\PkMissHi$ points, it stayed safe in all $\PkOffStreams$.

@@ -31,7 +31,7 @@ $0<w_s\le\min_v\pi_s(v)$, let
 \end{equation}
 Given the history $\cF_{s-1}$ before round $s$, its mean is $w_s\Phi(\tau)$. The learner
 does not know how far below the budget $\tau$ lies, so the evidence averages bets of
-several sizes $\Lambda=\{2^{-1},\dots,2^{-J}\}$:
+several sizes ${\Lambda=\{2^{-1},\dots,2^{-J}\}}$:
 \begin{equation}\label{eq:eproc}
 W_t(\tau)=\frac{1}{|\Lambda|}\sum_{\lambda\in\Lambda}\prod_{s\le t}\big(1-\lambda\,\zeta_s(\tau)\big).
 \end{equation}
@@ -39,7 +39,7 @@ If $\Phi(\tau)>0$, each factor is non-negative with conditional mean
 $1-\lambda w_s\Phi(\tau)\le1$. Then $W_t(\tau)$ is a non-negative supermartingale (an \emph{e-process}). \AC certifies $\tau$ once
 $W_t(\tau)\ge K/\delta$, by Ville's inequality and a \emph{union} bound.
 
-By \cref{thm:safety}, \AC is $\delta$-safe at all rounds at once under \cref{as:iid} alone, for any fixed grid, audit schedule and stopping rule. B-PAC combines these tools for the same labels. New here is the rate at which labels are bought.
+By \cref{thm:safety}, \AC is $\delta$-safe at all rounds under A1 alone, for any fixed grid, audit schedule and stopping rule. B-PAC combines these tools. The audit rate is new.
 
 \subsection{One run of audits}
 \label{sec:online}
@@ -64,7 +64,7 @@ either side multiplies the leading term by at most $1.9$. Neither cap nor guess 
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{.9}
-\caption{Ratios of mean costs: smallest to largest over the cells (median). Above one, the first-named side costs more. \emph{Unsafe:} largest count of streams, out of $200$, with an unsafe threshold in any cell shown, for the first-named side / the other. \Cref{alg:ac} uses the scale $\gamma_H$ of \cref{prop:gammaH} unless stated. The restarts were run in $\LpCells$ cells. \Cref{tab:cells-price,tab:cells-rules} have each cell with its interval, except for wrong guesses $\hat\kappa$ and restarts with smaller constants.}
+\caption{Ratios of mean costs: smallest to largest over the cells (median), in the row from $\kappa/10$ also over the five guesses. Above one, the first-named side costs more. \emph{Unsafe:} largest count of streams, out of $200$, with an unsafe threshold in any cell shown, for the first-named side / the other. \Cref{alg:ac} uses the scale $\gamma_H$ of \cref{prop:gammaH} unless stated. \Cref{tab:cells-price,tab:cells-rules} have each cell with its interval, except for wrong guesses $\hat\kappa$ and restarts with smaller constants.}
 \label{tab:price-main}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
